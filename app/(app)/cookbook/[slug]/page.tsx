@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,6 +10,7 @@ import { Recipe, SEASONS } from "@/lib/types";
 import { todayDateString } from "@/lib/nutrition";
 import { recipeDiets, totalMinutes } from "@/lib/recipes";
 import { COOKBOOK, getCookbookRecipe } from "@/data/cookbook";
+import { IngredientsPanel } from "@/components/cookbook/IngredientsPanel";
 import { ACCENTS, Eyebrow, MODE_STYLE, ModeChip, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
 
 function Stat({ label, value, color }: { label: string; value: string; color?: string }) {
@@ -30,11 +31,6 @@ export default function RecipeDetailPage() {
   const recipe: Recipe | null = getCookbookRecipe(slug) ?? null;
   const all = COOKBOOK;
   const [logging, setLogging] = useState(false);
-  const [done, setDone] = useState<Set<number>>(new Set());
-
-  useEffect(() => {
-    setDone(new Set());
-  }, [slug]);
 
   // "You might also like": other recipes sharing a Mode, photographed ones first.
   const related = useMemo(() => {
@@ -65,14 +61,6 @@ export default function RecipeDetailPage() {
     router.push("/dashboard");
   }
 
-  function toggleDone(i: number) {
-    setDone((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
-  }
 
   if (!recipe)
     return (
@@ -170,44 +158,7 @@ export default function RecipeDetailPage() {
             <Stat label="Serves" value={String(recipe.servings)} color={ACCENTS[3]} />
           </div>
 
-          <div className="mt-9">
-            <h3 className="font-serif text-xl font-semibold">Ingredients</h3>
-            <p className="mt-1 text-[12px] text-[#B5A797] print:hidden">Tap an ingredient to tick it off.</p>
-            <ul className="mt-4 divide-y divide-white/[0.07]">
-              {recipe.ingredients.map((ing, i) => (
-                <li key={i}>
-                  <button
-                    type="button"
-                    onClick={() => toggleDone(i)}
-                    aria-pressed={done.has(i)}
-                    className="flex w-full items-start gap-3.5 py-3 text-left"
-                  >
-                    <span
-                      className={clsx(
-                        "mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] flex items-center justify-center transition-colors",
-                        done.has(i) ? "border-[#3DDC97] bg-[#3DDC97]" : "border-white/30"
-                      )}
-                      aria-hidden
-                    >
-                      {done.has(i) && (
-                        <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-[#04261A]" fill="none" stroke="currentColor" strokeWidth="2.2">
-                          <path d="m2.5 6.5 2.2 2.2 4.8-5" />
-                        </svg>
-                      )}
-                    </span>
-                    <span
-                      className={clsx(
-                        "text-[15px] leading-relaxed",
-                        done.has(i) ? "text-[#8E7F72] line-through" : "text-[#EDE3D6]"
-                      )}
-                    >
-                      {ing}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <IngredientsPanel ingredients={recipe.ingredients} servings={recipe.servings} />
 
           <div className="mt-9">
             <h3 className="font-serif text-xl font-semibold">Method</h3>
