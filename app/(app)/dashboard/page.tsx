@@ -155,7 +155,7 @@ export default function DashboardPage() {
         <div>
           <p className="label-caps mb-1">Cookbook</p>
           <p className="text-sm text-cream-soft">
-            Every recipe, searchable by Mode, diet and time.
+            Our recipe library, built one dish at a time.
           </p>
         </div>
         <IconArrowRight className="h-5 w-5 text-cream-soft shrink-0" />

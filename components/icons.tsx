@@ -39,6 +39,16 @@ export function IconBook({ className, style }: IconProps) {
   );
 }
 
+export function IconPot({ className, style }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} style={style} {...base}>
+      <path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" />
+      <path d="M2 10h2M20 10h2" />
+      <path d="M9 6.5c0-1 1-1.5 1-2.5M14 6.5c0-1 1-1.5 1-2.5" />
+    </svg>
+  );
+}
+
 export function IconChart({ className, style }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} style={style} {...base}>

@@ -147,9 +147,6 @@ export default function KitchenPage() {
           A Nigerian cookbook, built for whichever Mode you're in — same
           food, better versions.
         </p>
-        <Link href="/cookbook" className="inline-flex items-center gap-1 text-sm font-semibold text-pop mt-2">
-          Browse the full Cookbook <IconArrowRight className="h-4 w-4" />
-        </Link>
       </div>
 
       <Link

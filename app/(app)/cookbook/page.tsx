@@ -5,6 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { useZuri } from "@/lib/data/context";
 import { Profile, Recipe, Season } from "@/lib/types";
+import { COOKBOOK } from "@/data/cookbook";
 import {
   COOKBOOK_FILTERS,
   CookbookFilter,
@@ -59,7 +60,7 @@ function RecipeTile({ recipe }: { recipe: Recipe }) {
 
 export default function CookbookPage() {
   const { adapter } = useZuri();
-  const [recipes, setRecipes] = useState<Recipe[] | null>(null);
+  const recipes: Recipe[] = COOKBOOK;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [query, setQuery] = useState("");
   const [shelf, setShelf] = useState<Shelf | "all">("all");
@@ -67,7 +68,6 @@ export default function CookbookPage() {
 
   useEffect(() => {
     if (!adapter) return;
-    adapter.getRecipes().then(setRecipes);
     adapter.getProfile().then(setProfile);
   }, [adapter]);
 
@@ -89,14 +89,13 @@ export default function CookbookPage() {
   const covers = useMemo(() => {
     const out = {} as Record<Shelf, Recipe | undefined>;
     for (const s of SHELVES) {
-      const onShelf = (recipes ?? []).filter((r) => inShelf(r, s.id));
+      const onShelf = recipes.filter((r) => inShelf(r, s.id));
       out[s.id] = onShelf.find((r) => r.image) ?? onShelf[0];
     }
     return out;
   }, [recipes]);
 
   const shown = useMemo(() => {
-    if (!recipes) return [];
     return recipes
       .filter((r) => shelf === "all" || inShelf(r, shelf))
       .filter((r) => Array.from(filters).every((f) => matchesFilter(r, f)))
@@ -124,10 +123,37 @@ export default function CookbookPage() {
           </span>
         </h1>
         <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#CDBFAF]">
-          {recipes ? `${recipes.length} home-cooked dishes` : "Home-cooked dishes"} with the calories, protein
-          and full method, so the food you love fits the goal you have.
+          Home-cooked dishes with the calories, protein and full method, so the food you love fits the
+          goal you have. Built one recipe at a time.
         </p>
       </header>
+
+      {recipes.length === 0 ? (
+        <section className="mt-12 max-w-md mx-auto">
+          <div className="relative overflow-hidden border border-white/[0.09] bg-[#1F1915] px-6 py-10 text-center">
+            <div
+              aria-hidden
+              className="absolute inset-0 opacity-70"
+              style={{
+                background:
+                  "radial-gradient(60% 50% at 20% 0%, rgba(255,107,61,0.28), transparent 70%), radial-gradient(50% 45% at 85% 10%, rgba(255,197,49,0.22), transparent 70%)",
+              }}
+            />
+            <div className="relative">
+              <Eyebrow color="#FF6B3D">Recipe No. 1</Eyebrow>
+              <p className="mt-4 text-5xl" aria-hidden>🍛</p>
+              <h2 className="mt-4 font-serif text-3xl font-semibold">Jollof Rice</h2>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#CDBFAF]">
+                In the kitchen now. The first recipe in the Zuri Cookbook lands here soon.
+              </p>
+              <Chip color="#FFC531" ink="#2B1E00" className="mt-6 px-4 py-2 text-[11px] tracking-[0.22em]">
+                Coming soon
+              </Chip>
+            </div>
+          </div>
+        </section>
+      ) : (
+      <>
 
       {/* Shelves */}
       <section className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6">
@@ -227,7 +253,7 @@ export default function CookbookPage() {
           <SectionRule>{heading}</SectionRule>
         </div>
 
-        {recipes === null ? null : shown.length === 0 ? (
+        {shown.length === 0 ? (
           <div className="text-center py-10 space-y-4">
             <p className="font-serif text-xl">No recipes match that yet.</p>
             {anyFilter && (
@@ -257,6 +283,8 @@ export default function CookbookPage() {
           </>
         )}
       </section>
+      </>
+      )}
     </Paper>
   );
 }

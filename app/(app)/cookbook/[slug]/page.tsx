@@ -8,6 +8,7 @@ import { useZuri } from "@/lib/data/context";
 import { Recipe, SEASONS } from "@/lib/types";
 import { todayDateString } from "@/lib/nutrition";
 import { recipeDiets, totalMinutes } from "@/lib/recipes";
+import { COOKBOOK, getCookbookRecipe } from "@/data/cookbook";
 import { ACCENTS, Eyebrow, MODE_STYLE, ModeChip, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
 
 function Stat({ label, value, color }: { label: string; value: string; color?: string }) {
@@ -25,21 +26,18 @@ export default function RecipeDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { adapter } = useZuri();
   const router = useRouter();
-  const [recipe, setRecipe] = useState<Recipe | null | "loading">("loading");
-  const [all, setAll] = useState<Recipe[]>([]);
+  const recipe: Recipe | null = getCookbookRecipe(slug) ?? null;
+  const all = COOKBOOK;
   const [logging, setLogging] = useState(false);
   const [done, setDone] = useState<Set<number>>(new Set());
 
   useEffect(() => {
-    if (!adapter) return;
-    adapter.getRecipeBySlug(slug).then((r) => setRecipe(r ?? null));
-    adapter.getRecipes().then(setAll);
     setDone(new Set());
-  }, [adapter, slug]);
+  }, [slug]);
 
   // "You might also like": other recipes sharing a Mode, photographed ones first.
   const related = useMemo(() => {
-    if (recipe === "loading" || !recipe) return [];
+    if (!recipe) return [];
     return all
       .filter((r) => r.id !== recipe.id && r.seasons.some((s) => recipe.seasons.includes(s)))
       .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)))
@@ -47,7 +45,7 @@ export default function RecipeDetailPage() {
   }, [all, recipe]);
 
   async function logThisMeal() {
-    if (!adapter || recipe === "loading" || !recipe) return;
+    if (!adapter || !recipe) return;
     setLogging(true);
     const h = new Date().getHours();
     const mealType = h < 11 ? "breakfast" : h < 16 ? "lunch" : h < 21 ? "dinner" : "snack";
@@ -75,7 +73,6 @@ export default function RecipeDetailPage() {
     });
   }
 
-  if (recipe === "loading") return null;
   if (!recipe)
     return (
       <Paper className="text-center">
