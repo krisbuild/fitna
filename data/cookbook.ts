@@ -48,7 +48,7 @@ export const COOKBOOK: Recipe[] = [
       "1 green and 1 red bell pepper, cut into chunks",
       // Chicken
       "6 skinless chicken thighs (about 900g)",
-      "2 tbsp of the blended pepper base (from step 2)",
+      "2 tbsp of the blended pepper base (from step 3)",
       "1 tsp each curry powder, dried thyme and smoked paprika",
       "1 tsp garlic powder, ½ tsp salt and 1 tsp oil (for the chicken)",
       "Optional: ½ tsp smoked paprika for the pot, 1 tbsp butter to finish (not counted)",
@@ -56,8 +56,8 @@ export const COOKBOOK: Recipe[] = [
     steps: [
       // Prepare
       "Wash the rice. Put it in a large bowl, cover with water, rub the grains between your hands and pour the cloudy water away. Repeat 3–4 times until the water runs almost clear, then drain well in a sieve. This removes excess starch so the grains cook separate, not mushy.",
-      "Blend the pepper base. Put the tomatoes, red bell peppers, scotch bonnets, chopped onion, garlic and ginger in a blender with about ¼ cup of water and blend until completely smooth. Set 2 tbsp aside for the chicken.",
-      "Remove excess water from the blend (optional, so the rice cooks firm, not soggy). Either boil it uncovered on medium heat for 10–15 minutes until reduced by about a third, or smoke it in the oven: heat to 200°C (180°C fan), spread the blend thinly on a foil-lined tray and roast 25–35 minutes, stirring once halfway, until thick with lightly charred edges. Scrape everything off the tray, charred bits included. If you skip this step, fry the base a little longer in step 11.",
+      "Smoke the vegetables in the oven (optional, for a smoky flavour and less water). Heat the oven to 200°C (180°C fan). Halve the fresh tomatoes and red bell peppers, quarter the onion, and spread them on a foil-lined tray with the whole scotch bonnets. Tuck the garlic and ginger under the peppers so they don't burn. Roast for 25–30 minutes, turning once, until the skins are blistered and charred at the edges and everything is soft. Keep all the tray juices and charred bits.",
+      "Blend the pepper base. Put the vegetables (roasted, or fresh if you skipped step 2) and any tray juices in a blender with about ¼ cup of water and blend until completely smooth. Set 2 tbsp aside for the chicken. If you didn't roast, boil the blend uncovered on medium heat for 10–15 minutes until reduced by about a third, so the rice cooks firm, not soggy.",
       // Chicken
       "Season the chicken. Rub the thighs with the 2 tbsp of blend, curry powder, thyme, smoked paprika, garlic powder, salt and 1 tsp oil. Leave to marinate while you start the base, or overnight in the fridge for more flavour.",
       "Grill the chicken. Lay the thighs on a rack over a foil-lined tray and roast at 200°C (180°C fan) for 30–35 minutes, turning once halfway. Finish under the grill for 3–5 minutes until charred at the edges. They're done when the juices run clear (75°C inside). Keep warm.",
@@ -92,8 +92,7 @@ export const COOKBOOK: Recipe[] = [
     ],
     stepImages: {
       0: `${J}/step-1.jpg`,
-      1: `${J}/step-2.jpg`,
-      2: `${J}/step-3.jpg`,
+      2: `${J}/step-2.jpg`,
       7: `${J}/step-4.jpg`,
       10: `${J}/step-5.jpg`,
       13: `${J}/step-6.jpg`,
