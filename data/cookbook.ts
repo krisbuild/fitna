@@ -317,7 +317,7 @@ export const COOKBOOK: Recipe[] = [
       "Optional: oven-grill for a smoky flavour. Heat the oven to 200°C (180°C fan). Halve the tomatoes and red bell peppers and spread them on a foil-lined tray with the chopped onion, garlic and whole scotch bonnets. Grill for 25–30 minutes, turning once, until the skins are blistered and charred at the edges. Keep all the tray juices.",
       "Blend the base. Blend the tomatoes, red bell peppers, scotch bonnets, onion and garlic (fresh or oven-grilled, with any tray juices) until smooth.",
       "Season the chicken with the curry, thyme, ½ stock cube and a pinch of salt.",
-      "Slice the vegetables. Slice the bell peppers and carrot into thin strips and keep them aside.",
+      "Slice the vegetables. Slice the bell peppers and carrot into thin strips and keep them aside. Save a small handful of the pepper strips to add fresh at the end.",
       // Cook
       "Fry the chicken. Heat the oil and fry the chicken for 6–8 minutes, until golden. Take it out and keep it aside.",
       "Fry the onion. In the same oil, fry the sliced onion for 2 minutes.",
@@ -328,7 +328,7 @@ export const COOKBOOK: Recipe[] = [
       "Add the chicken and vegetables. Stir in the chicken, bell pepper strips and carrot, and cook for 3 minutes so they stay bright and slightly crunchy.",
       // Serve
       "Fry the plantain. Peel the plantains and cut them into slices about 1cm thick, straight or on the diagonal. Sprinkle with a pinch of salt. Heat about 2cm of vegetable oil in a frying pan on medium heat and fry the slices for 2–3 minutes on each side, until golden with caramelised dark-brown edges. Drain on kitchen paper.",
-      "Serve the jollof pasta topped with spring onions, if using, with the dodo on the side.",
+      "Serve the jollof pasta topped with the fresh pepper strips you saved and the spring onions, if using, with the dodo on the side.",
     ],
     tags: ["pasta", "staple", "one-pot", "high-protein"],
     stepGroups: [
