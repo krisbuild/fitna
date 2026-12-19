@@ -39,7 +39,7 @@ Everything in the app reshapes around the user's Mode:
   - `LocalAdapter` — stores everything in `localStorage`. Zero config, works immediately, no backend required. This is what you get out of the box.
   - `SupabaseAdapter` — real accounts and Postgres persistence via Supabase, RLS-scoped per user. Swaps in automatically the moment Supabase env vars are set (see below).
 - **Cuisine-pack shaped data** (`data/foods.ts`, `data/recipes.ts`, `supabase/migrations/0001_init.sql`): food and recipe records carry a `region` field and aren't hardcoded to Nigeria structurally, so additional regional packs (Ghana, Kenya, etc.) or a non-African pack can be added later without schema changes.
-- **AI layer** (`lib/ai/`): builds prompts for Claude (Meal Script generation + Coach chat) and includes a deterministic rule-based fallback for both, so the product is fully functional with or without an `ANTHROPIC_API_KEY`.
+- **AI layer** (`lib/ai/`): builds prompts for OpenAI (Meal Script, Kitchen and Coach), sent through one shared helper (`lib/ai/llm.ts`), with a deterministic rule-based fallback for each, so the product is fully functional with or without an `OPENAI_API_KEY`.
 
 ## Getting started
 
@@ -70,8 +70,8 @@ cp .env.example .env.local
      ```
   5. The app now uses real auth (`/login`, `/signup`) and Postgres instead of `localStorage`.
 
-- **Claude (AI Meal Scripts + Coach)**
-  - Set `ANTHROPIC_API_KEY` (and optionally `ANTHROPIC_MODEL`, default `claude-sonnet-5`).
+- **OpenAI (AI Meal Scripts, Kitchen + Coach)**
+  - Set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`, default `gpt-4o-mini`).
   - Without it, Meal Script generation and Coach replies use the built-in rule-based generator instead — the app still works end to end.
 
 ## Project structure

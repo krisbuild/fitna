@@ -1,3 +1,4 @@
+import { chat, isAiConfigured } from "@/lib/ai/llm";
 import { NextRequest, NextResponse } from "next/server";
 import { buildCoachSystemPrompt, getFallbackCoachReply } from "@/lib/ai/coach";
 import { Profile } from "@/lib/types";
@@ -17,11 +18,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing profile or message" }, { status: 400 });
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-
-  if (apiKey) {
+  if (isAiConfigured()) {
     try {
-      const reply = await callClaude(apiKey, profile, history, message);
+      const reply = await callAi(profile, history, message);
       if (reply) return NextResponse.json({ reply, source: "ai" });
     } catch {
       // fall through to canned reply
@@ -34,39 +33,20 @@ export async function POST(req: NextRequest) {
   });
 }
 
-async function callClaude(
-  apiKey: string,
+async function callAi(
   profile: Profile,
   history: ChatTurn[],
   message: string
 ): Promise<string | null> {
-  const model = process.env.ANTHROPIC_MODEL || "claude-sonnet-5";
-
-  const messages = [
-    ...history.map((turn) => ({
-      role: turn.role === "coach" ? ("assistant" as const) : ("user" as const),
-      content: turn.content,
-    })),
-    { role: "user" as const, content: message },
-  ];
-
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model,
-      max_tokens: 512,
-      system: buildCoachSystemPrompt(profile),
-      messages,
-    }),
+  return chat({
+    system: buildCoachSystemPrompt(profile),
+    maxTokens: 512,
+    messages: [
+      ...history.map((turn) => ({
+        role: turn.role === "coach" ? ("assistant" as const) : ("user" as const),
+        content: turn.content,
+      })),
+      { role: "user" as const, content: message },
+    ],
   });
-
-  if (!res.ok) return null;
-  const data = await res.json();
-  const text = data?.content?.[0]?.text;
-  return typeof text === "string" ? text : null;
 }

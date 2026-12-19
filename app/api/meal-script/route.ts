@@ -1,3 +1,4 @@
+import { chat, isAiConfigured } from "@/lib/ai/llm";
 import { NextRequest, NextResponse } from "next/server";
 import {
   buildMealScriptSystemPrompt,
@@ -26,11 +27,9 @@ export async function POST(req: NextRequest) {
     fatTargetG: Number(body.fatTargetG) || 60,
   };
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-
-  if (apiKey) {
+  if (isAiConfigured()) {
     try {
-      const meals = await callClaude(apiKey, request);
+      const meals = await callAi(request);
       if (meals) {
         return NextResponse.json({ meals, source: "ai" });
       }
@@ -43,32 +42,11 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ meals, source: "rule" });
 }
 
-async function callClaude(
-  apiKey: string,
-  request: MealScriptRequest
-): Promise<MealScriptItem[] | null> {
-  const model = process.env.ANTHROPIC_MODEL || "claude-sonnet-5";
-
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model,
-      max_tokens: 1024,
-      system: buildMealScriptSystemPrompt(),
-      messages: [
-        { role: "user", content: buildMealScriptUserPrompt(request) },
-      ],
-    }),
+async function callAi(request: MealScriptRequest): Promise<MealScriptItem[] | null> {
+  const text = await chat({
+    system: buildMealScriptSystemPrompt(),
+    maxTokens: 1024,
+    messages: [{ role: "user", content: buildMealScriptUserPrompt(request) }],
   });
-
-  if (!res.ok) return null;
-  const data = await res.json();
-  const text = data?.content?.[0]?.text;
-  if (typeof text !== "string") return null;
-  return parseMealScriptResponse(text);
+  return text ? parseMealScriptResponse(text) : null;
 }
