@@ -278,13 +278,13 @@ export const COOKBOOK: Recipe[] = [
     prepMinutes: 20,
     cookMinutes: 40,
     servings: 4,
-    caloriesPerServing: 910,
+    caloriesPerServing: 920,
     proteinG: 37,
-    carbsG: 132,
+    carbsG: 134,
     fatG: 25,
     ingredients: [
       // Pepper base
-      "4 plum tomatoes",
+      "6 plum tomatoes",
       "2 red bell peppers (tatashe), deseeded",
       "1–2 scotch bonnets (ata rodo), to taste",
       "1 onion, roughly chopped",
