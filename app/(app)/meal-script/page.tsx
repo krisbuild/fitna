@@ -51,6 +51,12 @@ export default function MealScriptPage() {
           proteinTargetG: profile.proteinTargetG,
           carbsTargetG: profile.carbsTargetG,
           fatTargetG: profile.fatTargetG,
+          dietPattern: profile.dietPattern,
+          excludedFoods: profile.excludedFoods,
+          favoriteFoodIds: profile.favoriteFoodIds,
+          budgetStyle: profile.budgetStyle,
+          worksOut: profile.worksOut,
+          workoutDaysPerWeek: profile.workoutDaysPerWeek,
         }),
       });
       const data = await res.json();

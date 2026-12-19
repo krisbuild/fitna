@@ -189,6 +189,10 @@ export default function MealInspoPage() {
           proteinTargetG: profile.proteinTargetG,
           dietPattern: profile.dietPattern,
           excludedFoods: profile.excludedFoods,
+          favoriteFoodIds: profile.favoriteFoodIds,
+          budgetStyle: profile.budgetStyle,
+          worksOut: profile.worksOut,
+          workoutDaysPerWeek: profile.workoutDaysPerWeek,
           ingredients: allIngredients,
         }),
       });

@@ -8,6 +8,8 @@ import {
   parsePantryResponse,
 } from "@/lib/ai/pantry";
 import { MealIdea, Season } from "@/lib/types";
+import { checkMealIdeas, generateChecked } from "@/lib/ai/checks";
+import { preferencesFromBody } from "@/lib/ai/preferences";
 
 const VALID_SEASONS: Season[] = ["shred", "build", "glow"];
 
@@ -28,14 +30,16 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const preferences = preferencesFromBody(body);
   const request: PantryRequest = {
     name: String(body.name ?? "there"),
     season: body.season,
     fuelTarget: Number(body.fuelTarget) || 2000,
     proteinTargetG: Number(body.proteinTargetG) || 100,
-    dietPattern: body.dietPattern ?? "none",
-    excludedFoods: Array.isArray(body.excludedFoods) ? body.excludedFoods : [],
+    dietPattern: preferences.dietPattern,
+    excludedFoods: preferences.excludedFoods,
     ingredients,
+    preferences,
   };
 
   if (isAiConfigured()) {
@@ -54,10 +58,17 @@ export async function POST(req: NextRequest) {
 }
 
 async function callAi(request: PantryRequest): Promise<MealIdea[] | null> {
-  const text = await chat({
-    system: buildPantrySystemPrompt(),
-    maxTokens: 1536,
-    messages: [{ role: "user", content: buildPantryUserPrompt(request) }],
+  return generateChecked({
+    label: "kitchen",
+    firstPrompt: buildPantryUserPrompt(request),
+    ask: (messages) =>
+      chat({ system: buildPantrySystemPrompt(), maxTokens: 2000, json: true, messages }),
+    parse: parsePantryResponse,
+    check: (ideas) =>
+      checkMealIdeas(
+        ideas,
+        { season: request.season, fuelTarget: request.fuelTarget, proteinTargetG: request.proteinTargetG },
+        request.preferences
+      ),
   });
-  return text ? parsePantryResponse(text) : null;
 }

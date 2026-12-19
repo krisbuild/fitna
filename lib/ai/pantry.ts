@@ -7,6 +7,7 @@ import {
   Season,
   SEASONS,
 } from "@/lib/types";
+import { describePreferences, MODE_RULES, UserPreferences } from "@/lib/ai/preferences";
 
 // Common Nigerian kitchen staples for the Kitchen ingredient picker.
 // Not exhaustive — free text covers anything not listed here.
@@ -47,6 +48,7 @@ export interface PantryRequest {
   dietPattern: DietPattern;
   excludedFoods: string[];
   ingredients: string[];
+  preferences: UserPreferences;
 }
 
 function recipeToMealIdea(r: Recipe): MealIdea {
@@ -104,22 +106,24 @@ Rules:
 - You may assume common pantry basics even if unlisted: salt, water, cooking oil, onion, pepper, seasoning cubes. Don't invent anything beyond that plus what's named.
 - If honestly nothing solid can be made from just what's listed, say so in one suggestion's description and name the smallest addition that would unlock a real dish, rather than forcing a bad match.
 - Respect the user's dietary pattern and any foods they avoid — never suggest a dish that violates either.
-- Size each suggestion to a realistic single-meal portion, roughly 30-40% of their daily Fuel Target, unless the ingredients genuinely only support a smaller snack-sized dish.
+- Size each suggestion to a realistic single-meal portion: 30-40% of their daily Fuel Target, with at least a quarter of their daily protein, unless the ingredients genuinely only support a smaller snack-sized dish (then say "snack" in the description).
+- Each dish's calories must agree with its macros (protein x4 + carbs x4 + fat x9, within about 10%). Give ingredient quantities (e.g. "2 eggs", "300g yam").
+- Follow the Mode's rules exactly, including how the dish is cooked: the steps must not contradict them.
+- Work in the user's favourite foods where they fit, and match their feeding budget.
 - Always return STRICT JSON only, matching this TypeScript type, with no prose before or after:
   { "ideas": [ { "title": string, "description": string (1-2 sentences), "emoji": string (single emoji), "prepMinutes": number, "cookMinutes": number, "servings": number, "caloriesPerServing": number, "proteinG": number, "carbsG": number, "fatG": number, "ingredients": string[], "steps": string[] } ] }
 - Return between 1 and 3 ideas.`;
 }
 
 export function buildPantryUserPrompt(req: PantryRequest): string {
-  const dietLabel =
-    DIET_PATTERNS.find((d) => d.id === req.dietPattern)?.label ??
-    "No restrictions";
   return `User: ${req.name}
 Mode: ${SEASONS[req.season].name}
 Fuel Target: ${req.fuelTarget} kcal/day
 Protein Target: ${req.proteinTargetG} g/day
-Dietary pattern: ${dietLabel}
-${req.excludedFoods.length ? `Avoids: ${req.excludedFoods.join(", ")}` : ""}
+
+${describePreferences(req.preferences)}
+
+${MODE_RULES[req.season]}
 
 Ingredients they have: ${req.ingredients.join(", ")}
 

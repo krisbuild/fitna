@@ -8,6 +8,8 @@ import {
   parseMealScriptResponse,
 } from "@/lib/ai/meal-script";
 import { MealScriptItem, Season } from "@/lib/types";
+import { checkMealScript, generateChecked } from "@/lib/ai/checks";
+import { preferencesFromBody } from "@/lib/ai/preferences";
 
 const VALID_SEASONS: Season[] = ["shred", "build", "glow"];
 
@@ -25,6 +27,7 @@ export async function POST(req: NextRequest) {
     proteinTargetG: Number(body.proteinTargetG) || 100,
     carbsTargetG: Number(body.carbsTargetG) || 200,
     fatTargetG: Number(body.fatTargetG) || 60,
+    preferences: preferencesFromBody(body),
   };
 
   if (isAiConfigured()) {
@@ -43,10 +46,12 @@ export async function POST(req: NextRequest) {
 }
 
 async function callAi(request: MealScriptRequest): Promise<MealScriptItem[] | null> {
-  const text = await chat({
-    system: buildMealScriptSystemPrompt(),
-    maxTokens: 1024,
-    messages: [{ role: "user", content: buildMealScriptUserPrompt(request) }],
+  return generateChecked({
+    label: "meal-script",
+    firstPrompt: buildMealScriptUserPrompt(request),
+    ask: (messages) =>
+      chat({ system: buildMealScriptSystemPrompt(), maxTokens: 1500, json: true, messages }),
+    parse: parseMealScriptResponse,
+    check: (meals) => checkMealScript(meals, request, request.preferences),
   });
-  return text ? parseMealScriptResponse(text) : null;
 }

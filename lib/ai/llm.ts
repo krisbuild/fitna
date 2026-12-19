@@ -10,18 +10,30 @@ export interface ChatMessage {
 interface ChatOptions {
   system: string;
   messages: ChatMessage[];
+  /** Tokens for the visible answer. Reasoning models get extra room on top. */
   maxTokens: number;
+  /** Ask the model for a single JSON object (Meal Script, Kitchen). */
+  json?: boolean;
 }
+
+export const DEFAULT_MODEL = "gpt-5.4-mini";
 
 export function isAiConfigured(): boolean {
   return Boolean(process.env.OPENAI_API_KEY);
 }
 
-export async function chat({ system, messages, maxTokens }: ChatOptions): Promise<string | null> {
+// gpt-5.x and o-series models think before answering; that thinking counts
+// against max_completion_tokens, so they need a larger budget.
+function isReasoningModel(model: string): boolean {
+  return /^(gpt-5|o\d)/.test(model);
+}
+
+export async function chat({ system, messages, maxTokens, json }: ChatOptions): Promise<string | null> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return null;
 
-  const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
+  const model = process.env.OPENAI_MODEL || DEFAULT_MODEL;
+  const reasoning = isReasoningModel(model);
 
   try {
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -32,7 +44,11 @@ export async function chat({ system, messages, maxTokens }: ChatOptions): Promis
       },
       body: JSON.stringify({
         model,
-        max_completion_tokens: maxTokens,
+        max_completion_tokens: reasoning ? maxTokens + 4000 : maxTokens,
+        ...(reasoning
+          ? { reasoning_effort: process.env.OPENAI_REASONING_EFFORT || "low" }
+          : {}),
+        ...(json ? { response_format: { type: "json_object" } } : {}),
         messages: [{ role: "system", content: system }, ...messages],
       }),
     });

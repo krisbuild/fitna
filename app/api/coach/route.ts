@@ -38,7 +38,7 @@ async function callAi(
   history: ChatTurn[],
   message: string
 ): Promise<string | null> {
-  return chat({
+  const reply = await chat({
     system: buildCoachSystemPrompt(profile),
     maxTokens: 512,
     messages: [
@@ -49,4 +49,6 @@ async function callAi(
       { role: "user" as const, content: message },
     ],
   });
+  // The chat shows plain text, so drop any markdown emphasis the model adds anyway.
+  return reply ? reply.replace(/\*\*|__/g, "").replace(/^#+\s*/gm, "").trim() : null;
 }

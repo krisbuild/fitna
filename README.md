@@ -20,8 +20,8 @@ personalizes the app: body stats (with BMI shown back to the user), activity
 level and gym habits, a Mode/goal, food preferences (dietary pattern,
 favourites, exclusions — all skippable, mostly tap-not-type), and a feeding
 budget style. All of it lives on the `Profile` and is editable later from
-Settings. It intentionally doesn't yet feed into Meal Script/Coach
-recommendations — that personalization layer is a deliberate next step.
+Settings. The AI features (Meal Script, Kitchen and Coach) use it to shape
+their answers.
 
 Everything in the app reshapes around the user's Mode:
 
@@ -39,7 +39,7 @@ Everything in the app reshapes around the user's Mode:
   - `LocalAdapter` — stores everything in `localStorage`. Zero config, works immediately, no backend required. This is what you get out of the box.
   - `SupabaseAdapter` — real accounts and Postgres persistence via Supabase, RLS-scoped per user. Swaps in automatically the moment Supabase env vars are set (see below).
 - **Cuisine-pack shaped data** (`data/foods.ts`, `data/recipes.ts`, `supabase/migrations/0001_init.sql`): food and recipe records carry a `region` field and aren't hardcoded to Nigeria structurally, so additional regional packs (Ghana, Kenya, etc.) or a non-African pack can be added later without schema changes.
-- **AI layer** (`lib/ai/`): builds prompts for OpenAI (Meal Script, Kitchen and Coach), sent through one shared helper (`lib/ai/llm.ts`), with a deterministic rule-based fallback for each, so the product is fully functional with or without an `OPENAI_API_KEY`.
+- **AI layer** (`lib/ai/`): builds prompts for OpenAI (Meal Script, Kitchen and Coach), sent through one shared helper (`lib/ai/llm.ts`), with a deterministic rule-based fallback for each, so the product is fully functional with or without an `OPENAI_API_KEY`. Every prompt carries the user's onboarding answers and their Mode's cooking rules (`lib/ai/preferences.ts`), and Meal Script and Kitchen answers are checked against the calorie/protein targets, the Mode's no-frying rule and the user's avoided foods before they're shown (`lib/ai/checks.ts`); an answer that misses is sent back to the model once with the problems listed.
 
 ## Getting started
 
@@ -71,7 +71,7 @@ cp .env.example .env.local
   5. The app now uses real auth (`/login`, `/signup`) and Postgres instead of `localStorage`.
 
 - **OpenAI (AI Meal Scripts, Kitchen + Coach)**
-  - Set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`, default `gpt-4o-mini`).
+  - Set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`, default `gpt-5.4-mini`).
   - Without it, Meal Script generation and Coach replies use the built-in rule-based generator instead — the app still works end to end.
 
 ## Project structure
@@ -102,10 +102,6 @@ scripts/              Seed script for the shared foods/recipes tables
 - Supabase auth pages (`/login`, `/signup`) are implemented but only
   exercised once a real Supabase project is connected — local demo mode is
   the primary tested path in this environment.
-- The rich onboarding data (diet pattern, exclusions, favourites, budget
-  style, gym habits) is collected and persisted but not yet used by Meal
-  Script generation or Coach chat — the recommendation logic that reads
-  from it is a planned next step.
 - Meal Inspo's recipe seed data is thin on tags for some Modes, so a
   filter can come up empty there until the real cookbook content is
   dropped in.

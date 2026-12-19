@@ -1,6 +1,7 @@
 import { FOODS } from "@/data/foods";
 import { RECIPES } from "@/data/recipes";
 import { MealScriptItem, Season, SEASONS } from "@/lib/types";
+import { describePreferences, MODE_RULES, UserPreferences } from "@/lib/ai/preferences";
 
 export interface MealScriptRequest {
   name: string;
@@ -9,6 +10,7 @@ export interface MealScriptRequest {
   proteinTargetG: number;
   carbsTargetG: number;
   fatTargetG: number;
+  preferences: UserPreferences;
 }
 
 const BREAKFAST_BY_SEASON: Record<Season, string> = {
@@ -98,11 +100,17 @@ export function buildMealScriptSystemPrompt(): string {
   return `You are the meal-planning engine inside Zuri, an AI nutrition coach app built first for Nigerians and Africans. You write a "Meal Script" — a one-day meal plan of real Nigerian/West African dishes (jollof rice, egusi, moi moi, suya, amala, beans, plantain, pepper soup, etc.) that fits the user's Mode and daily targets. Mode names are casual on the surface (Shred, Build, Glow) but the nutrition behind them should hold up to scrutiny from a qualified nutritionist — real deficit/surplus percentages, sound protein targets, no gimmicks.
 
 Rules:
-- Use authentic Nigerian/West African dishes and realistic home portions.
+- Use authentic Nigerian/West African dishes and realistic home portions. Put the portion in each description in plain terms (e.g. "1 cup jollof (200g) with a grilled chicken thigh").
 - Always return STRICT JSON only, matching this TypeScript type, with no prose before or after:
-  { "meals": [ { "mealType": "breakfast"|"lunch"|"dinner"|"snack", "title": string, "description": string (1 sentence), "calories": number, "proteinG": number, "carbsG": number, "fatG": number } ] }
+  { "meals": [ { "mealType": "breakfast"|"lunch"|"dinner"|"snack", "title": string, "description": string (1 sentence, including the portion), "calories": number, "proteinG": number, "carbsG": number, "fatG": number } ] }
 - Include exactly 4 meals: breakfast, lunch, dinner, snack.
-- The sum of calories across meals should land within about 10% of the user's Fuel Target.
+- Hit the numbers. Before answering, add up the day:
+  - total calories within 5% of the Fuel Target;
+  - total protein at least 95% of the Protein Target (going a little over is fine);
+  - carbs and fat close to their targets.
+- Each meal's calories must agree with its macros (protein x4 + carbs x4 + fat x9, within about 10%).
+- Follow the Mode's rules and the user's preferences exactly: never include a food they avoid or one their dietary pattern excludes, and work their favourites in where they fit.
+- Match the feeding budget: cost-conscious means everyday market staples (beans, eggs, garri, sardines, plantain, seasonal vegetables); a splurge budget can include pricier proteins like prawns, goat meat or fresh fish.
 - Keep descriptions warm and specific, never generic diet-app language like "low-cal treat".`;
 }
 
@@ -113,6 +121,10 @@ Fuel Target: ${req.fuelTarget} kcal
 Protein Target: ${req.proteinTargetG} g
 Carbs Target: ${req.carbsTargetG} g
 Fat Target: ${req.fatTargetG} g
+
+${describePreferences(req.preferences)}
+
+${MODE_RULES[req.season]}
 
 Write today's Meal Script as strict JSON per the schema.`;
 }
