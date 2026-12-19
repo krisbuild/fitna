@@ -208,6 +208,10 @@ export interface Recipe {
   ingredients: string[];
   steps: string[];
   tags: string[];
+  /** Photo for a step, keyed by the step's index in `steps`. */
+  stepImages?: Record<number, string>;
+  /** Stage headings in the method, each starting at a step index. */
+  stepGroups?: { title: string; start: number }[];
 }
 
 export interface MealScriptItem {

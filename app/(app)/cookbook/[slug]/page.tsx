@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import clsx from "clsx";
 import { useZuri } from "@/lib/data/context";
 import { Recipe, SEASONS } from "@/lib/types";
@@ -201,17 +202,48 @@ export default function RecipeDetailPage() {
           <div className="mt-9">
             <h3 className="font-serif text-xl font-semibold">Method</h3>
             <ol className="mt-5 space-y-6">
-              {recipe.steps.map((step, i) => (
-                <li key={i} className="flex gap-4">
-                  <span
-                    className="font-serif text-[28px] leading-none font-semibold w-7 shrink-0 text-right"
-                    style={{ color: ACCENTS[i % ACCENTS.length] }}
-                  >
-                    {i + 1}
-                  </span>
-                  <p className="text-[15px] leading-relaxed text-[#EDE3D6] pt-1">{step}</p>
-                </li>
-              ))}
+              {recipe.steps.map((step, i) => {
+                const group = recipe.stepGroups?.find((g) => g.start === i);
+                const groupIndex = group ? recipe.stepGroups!.indexOf(group) : -1;
+                const photo = recipe.stepImages?.[i];
+                return (
+                  <li key={i}>
+                    {group && (
+                      <p
+                        className={clsx(
+                          "text-[11px] font-bold uppercase tracking-[0.26em] mb-4",
+                          groupIndex > 0 && "pt-4 border-t border-white/[0.08]"
+                        )}
+                        style={{ color: ACCENTS[groupIndex % ACCENTS.length] }}
+                      >
+                        Stage {groupIndex + 1} · {group.title}
+                      </p>
+                    )}
+                    <div className="flex gap-4">
+                      <span
+                        className="font-serif text-[28px] leading-none font-semibold w-7 shrink-0 text-right"
+                        style={{ color: ACCENTS[i % ACCENTS.length] }}
+                      >
+                        {i + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[15px] leading-relaxed text-[#EDE3D6] pt-1">{step}</p>
+                        {photo && (
+                          <div className="relative mt-4 aspect-[4/5] w-full max-w-sm overflow-hidden bg-[#221C18]">
+                            <Image
+                              src={photo}
+                              alt={`Step ${i + 1}`}
+                              fill
+                              sizes="(min-width: 640px) 384px, 80vw"
+                              className="object-cover"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
 
