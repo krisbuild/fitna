@@ -6,6 +6,7 @@ import { Recipe } from "@/lib/types";
 
 const J = "/images/cookbook/jollof";
 const O = "/images/cookbook/ofada";
+const Y = "/images/cookbook/yam-egg";
 
 export const COOKBOOK: Recipe[] = [
   {
@@ -14,6 +15,8 @@ export const COOKBOOK: Recipe[] = [
     title: "Smoky Party Jollof Rice with Grilled Chicken",
     description:
       "Classic Nigerian party jollof: a deep, smoky tomato and pepper base, long grains that cook up separate and glossy, carrots and peppers steamed on top, and oven-grilled chicken thighs on the side.",
+    history:
+      "Jollof comes from the Wolof people of Senegal and the Gambia, and takes its name from the old Jolof Empire that ruled there from the 14th to the 16th century. It began as a one-pot dish of rice cooked in a tomato base and spread across West Africa, where Nigeria, Ghana, Sierra Leone and Liberia now each have their own version. Nigerian party jollof is famous for its smoky “party” flavour, from big pots cooked over firewood at owambe celebrations.",
     seasons: ["glow", "build"],
     region: "Nationwide",
     emoji: "🍛",
@@ -108,6 +111,8 @@ export const COOKBOOK: Recipe[] = [
     title: "Ofada Rice & Ayamase Sauce with Assorted Meat",
     description:
       "Nutty native ofada rice with fiery Ayamase sauce: coarse green peppers and ata rodo with a touch of red, fried in traditionally bleached palm oil with onion and iru, loaded with beef, shaki, cow foot, smoked catfish and boiled eggs.",
+    history:
+      "Ofada rice is named after Ofada, a farming town in Ogun State in south-west Nigeria. It is a local, unpolished rice that keeps its bran, which makes it nutty, fragrant and a little sticky, and it is a proud Yoruba dish, traditionally wrapped in uma leaves to serve. Ayamase, the stew that goes with it, comes from the same Yoruba kitchens of Lagos and Ogun: green peppers fried in bleached palm oil with iru and assorted meat.",
     seasons: ["build"],
     region: "South West",
     emoji: "🫑",
@@ -189,6 +194,62 @@ export const COOKBOOK: Recipe[] = [
       13: `${O}/step-7.jpg`,
       16: `${O}/step-8.jpg`,
     },
+  },
+  {
+    id: "cb-yam-egg-sauce",
+    slug: "boiled-yam-egg-sauce",
+    title: "Boiled Yam & Egg Sauce",
+    description:
+      "The classic Nigerian breakfast: soft, fluffy boiled white yam with a quick egg sauce of fresh tomatoes, tatashe, scotch bonnet and onion, folded into big soft curds.",
+    history:
+      "West Africa grows most of the world’s yams, and Nigeria alone grows about two-thirds of them; people here have farmed yams for thousands of years. Yam is so important that Igbo communities celebrate it every year at the New Yam Festival (Iri Ji). Boiled yam with egg sauce is one of the most loved Nigerian breakfasts, eaten in homes across the country, from student hostels to Sunday mornings.",
+    seasons: ["glow"],
+    region: "Nationwide",
+    emoji: "🍳",
+    image: `${Y}/hero.jpg`,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    servings: 4,
+    caloriesPerServing: 520,
+    proteinG: 14,
+    carbsG: 76,
+    fatG: 17,
+    ingredients: [
+      // Yam
+      "½ medium tuber white yam (puna), about 1kg",
+      "1 tsp salt, and water to cover",
+      // Egg sauce
+      "6 eggs",
+      "4 plum tomatoes (about 300g), diced",
+      "1 red bell pepper (tatashe), diced",
+      "1–2 scotch bonnets (ata rodo), finely chopped",
+      "1 medium onion, diced",
+      "3 tbsp vegetable oil",
+      "1 stock cube",
+      "Salt, to taste",
+      "Optional: 2 spring onions, sliced",
+    ],
+    steps: [
+      // Prepare the yam
+      "Peel and cut. Cut the yam into 2cm-thick slices, peel off the thick skin, and cut large slices in half.",
+      "Wash. Rinse the pieces in cold water to remove the slimy starch.",
+      "Boil. Cover with water, add the salt and boil for 15–20 minutes, until a fork slides in easily. Drain.",
+      // Egg sauce
+      "Chop the vegetables. Dice the tomatoes, bell pepper and onion, and finely chop the scotch bonnet.",
+      "Whisk the eggs with a pinch of salt.",
+      "Fry the onion. Heat the oil and fry the onion for 2 minutes, until soft.",
+      "Fry the tomato and pepper. Add the tomatoes, bell pepper, scotch bonnet, stock cube and salt. Fry for 8–10 minutes, until the tomatoes break down, the water cooks off and the oil shows.",
+      "Add the eggs. Pour them in, leave for 30 seconds, then gently fold into big soft curds for 2–3 minutes. Don’t overcook them.",
+      "Finish with the spring onions, if using.",
+      // Serve
+      "Serve the yam with the egg sauce spooned over or beside it.",
+    ],
+    tags: ["breakfast", "quick", "classic", "vegetarian"],
+    stepGroups: [
+      { title: "Prepare the yam", start: 0 },
+      { title: "Make the egg sauce", start: 3 },
+      { title: "Serve", start: 9 },
+    ],
   },
 ];
 

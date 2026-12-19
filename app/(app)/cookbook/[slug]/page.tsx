@@ -143,6 +143,16 @@ export default function RecipeDetailPage() {
           className="mt-8 aspect-[4/3] sm:rounded-sm print:hidden"
         />
 
+        {/* A little history */}
+        {recipe.history && (
+          <aside className="mt-8 mx-5 sm:mx-0 border-l-2 border-[#FFC531] bg-white/[0.03] px-5 py-5">
+            <Eyebrow color="#FFC531">A little history</Eyebrow>
+            <p className="mt-3 font-serif text-[15px] sm:text-base leading-relaxed text-[#E4D8C8] italic">
+              {recipe.history}
+            </p>
+          </aside>
+        )}
+
         {/* Recipe card */}
         <section
           id="recipe-card"

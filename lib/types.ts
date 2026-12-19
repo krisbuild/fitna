@@ -194,6 +194,8 @@ export interface Recipe {
   slug: string;
   title: string;
   description: string;
+  /** A short history of the dish, shown at the top of its cookbook page. */
+  history?: string;
   seasons: Season[];
   region: string;
   emoji: string;
