@@ -13,7 +13,7 @@ import {
   recipeDiets,
   totalMinutes,
 } from "@/lib/recipes";
-import { Eyebrow, MODE_STYLE, Paper, RecipePhoto } from "@/components/cookbook/ui";
+import { BREAKFAST_STYLE, Chip, Eyebrow, MODE_STYLE, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
 
 const MODE_ORDER: Season[] = ["shred", "build", "glow"];
 
@@ -26,11 +26,11 @@ const SHELVES: { id: Shelf; label: string; blurb: string }[] = [
   { id: "breakfast", label: "Breakfast", blurb: "Start the day right" },
 ];
 
-const SHELF_CHIP: Record<Shelf, string> = {
-  shred: MODE_STYLE.shred.chip,
-  build: MODE_STYLE.build.chip,
-  glow: MODE_STYLE.glow.chip,
-  breakfast: "bg-[#F3E8F0] text-[#8C4A72]",
+const SHELF_STYLE: Record<Shelf, { color: string; ink: string }> = {
+  shred: MODE_STYLE.shred,
+  build: MODE_STYLE.build,
+  glow: MODE_STYLE.glow,
+  breakfast: BREAKFAST_STYLE,
 };
 
 function inShelf(r: Recipe, shelf: Shelf): boolean {
@@ -46,10 +46,10 @@ function RecipeTile({ recipe }: { recipe: Recipe }) {
         sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
         className="aspect-[4/5] transition-transform duration-300 group-hover:scale-[1.015]"
       />
-      <h3 className="mt-3.5 font-serif text-[17px] sm:text-[19px] font-semibold leading-snug text-[#2B211B] group-hover:text-clay-600 transition-colors">
+      <h3 className="mt-3.5 font-serif text-[17px] sm:text-[19px] font-semibold leading-snug text-[#F6EFE4] group-hover:text-[#FFC531] transition-colors">
         {recipe.title}
       </h3>
-      <p className="mt-1.5 text-[11px] uppercase tracking-[0.16em] text-[#8A7C70]">
+      <p className="mt-1.5 text-[11px] uppercase tracking-[0.16em] text-[#B5A797]">
         {totalMinutes(recipe)} min · {Math.round(recipe.caloriesPerServing)} kcal
         {diets.vegan ? " · Vegan" : diets.vegetarian ? " · Vegetarian" : ""}
       </p>
@@ -113,11 +113,17 @@ export default function CookbookPage() {
     <Paper>
       {/* Masthead */}
       <header className="text-center max-w-2xl mx-auto">
-        <Eyebrow>The Zuri Cookbook</Eyebrow>
+        <Eyebrow color="#FFC531">The Zuri Cookbook</Eyebrow>
         <h1 className="mt-4 font-serif text-[34px] leading-[1.08] sm:text-[52px] font-semibold tracking-[-0.01em]">
-          Nigerian Recipes, Made for Your Mode
+          Nigerian Recipes,{" "}
+          <span
+            className="bg-clip-text text-transparent"
+            style={{ backgroundImage: "linear-gradient(90deg, #FF6B3D, #FFC531 45%, #FF5FA2)" }}
+          >
+            Made for Your Mode
+          </span>
         </h1>
-        <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#6B5D52]">
+        <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#CDBFAF]">
           {recipes ? `${recipes.length} home-cooked dishes` : "Home-cooked dishes"} with the calories, protein
           and full method, so the food you love fits the goal you have.
         </p>
@@ -133,17 +139,16 @@ export default function CookbookPage() {
                 {cover && (
                   <RecipePhoto recipe={cover} sizes="(min-width: 640px) 360px, 50vw" className="aspect-[4/5]" />
                 )}
-                <span
-                  className={clsx(
-                    "absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] shadow-sm",
-                    SHELF_CHIP[s.id]
-                  )}
+                <Chip
+                  color={SHELF_STYLE[s.id].color}
+                  ink={SHELF_STYLE[s.id].ink}
+                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2 text-[11px] sm:text-xs tracking-[0.26em] shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
                 >
                   {s.label}
                   {profile?.season === s.id ? " · You" : ""}
-                </span>
+                </Chip>
               </div>
-              <p className="mt-7 text-[12px] text-[#8A7C70] group-hover:text-[#2B211B] transition-colors">
+              <p className="mt-7 text-[12px] text-[#B5A797] group-hover:text-[#F6EFE4] transition-colors">
                 {s.blurb}
               </p>
             </button>
@@ -155,7 +160,7 @@ export default function CookbookPage() {
       <section id="recipes" className="mt-14 scroll-mt-24">
         <div className="relative max-w-xl mx-auto">
           <svg
-            className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A7C70]"
+            className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B5A797]"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -171,26 +176,32 @@ export default function CookbookPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search a dish or ingredient"
             aria-label="Search recipes"
-            className="w-full rounded-full border border-[#E7DCCD] bg-white pl-12 pr-5 py-3.5 text-[15px] text-[#2B211B] placeholder:text-[#A89A8D] focus:outline-none focus:ring-2 focus:ring-clay-300/40 focus:border-clay-300"
+            className="w-full rounded-full border border-white/[0.12] bg-[#221C18] pl-12 pr-5 py-3.5 text-[15px] text-[#F6EFE4] placeholder:text-[#8E7F72] focus:outline-none focus:ring-2 focus:ring-[#FF6B3D]/40 focus:border-[#FF6B3D]"
           />
         </div>
 
         <div className="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Filters">
-          {(["all", ...MODE_ORDER] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setShelf(m)}
-              aria-pressed={shelf === m}
-              className={clsx(
-                "rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors",
-                shelf === m ? "bg-[#2B211B] text-[#FBF7F1]" : "bg-white text-[#6B5D52] border border-[#E7DCCD] hover:border-[#2B211B]/40"
-              )}
-            >
-              {m === "all" ? "All" : MODE_STYLE[m].label}
-            </button>
-          ))}
-          <span className="w-px bg-[#E7DCCD] mx-1 hidden sm:block" aria-hidden />
+          {(["all", ...MODE_ORDER] as const).map((m) => {
+            const active = shelf === m;
+            const style = m === "all" ? { color: "#F6EFE4", ink: "#16120F" } : MODE_STYLE[m];
+            return (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setShelf(m)}
+                aria-pressed={active}
+                className="rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors border"
+                style={
+                  active
+                    ? { backgroundColor: style.color, color: style.ink, borderColor: style.color }
+                    : { color: m === "all" ? "#CDBFAF" : style.color, borderColor: "rgba(255,255,255,0.14)" }
+                }
+              >
+                {m === "all" ? "All" : MODE_STYLE[m].label}
+              </button>
+            );
+          })}
+          <span className="w-px bg-white/[0.14] mx-1 hidden sm:block" aria-hidden />
           {COOKBOOK_FILTERS.map((f) => (
             <button
               key={f.id}
@@ -200,8 +211,8 @@ export default function CookbookPage() {
               className={clsx(
                 "rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors",
                 filters.has(f.id)
-                  ? "bg-forest-500 text-white"
-                  : "bg-white text-[#6B5D52] border border-[#E7DCCD] hover:border-[#2B211B]/40"
+                  ? "bg-[#8B7CFF] text-[#120B33] border border-[#8B7CFF]"
+                  : "text-[#CDBFAF] border border-white/[0.14] hover:border-white/40"
               )}
             >
               {f.label}
@@ -212,12 +223,8 @@ export default function CookbookPage() {
 
       {/* Grid */}
       <section className="mt-12">
-        <div className="flex items-center gap-4 mb-8">
-          <span className="h-px flex-1 bg-[#E7DCCD]" />
-          <h2 className="text-[13px] sm:text-sm font-semibold uppercase tracking-[0.32em] text-[#2B211B]">
-            {heading}
-          </h2>
-          <span className="h-px flex-1 bg-[#E7DCCD]" />
+        <div className="mb-8">
+          <SectionRule>{heading}</SectionRule>
         </div>
 
         {recipes === null ? null : shown.length === 0 ? (
@@ -226,7 +233,7 @@ export default function CookbookPage() {
             {anyFilter && (
               <button
                 type="button"
-                className="rounded-full border border-[#2B211B] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                className="rounded-full border border-[#FF6B3D] text-[#FF6B3D] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
                 onClick={() => {
                   setQuery("");
                   setFilters(new Set());
@@ -239,7 +246,7 @@ export default function CookbookPage() {
           </div>
         ) : (
           <>
-            <p className="text-center text-[11px] uppercase tracking-[0.2em] text-[#8A7C70] -mt-4 mb-8">
+            <p className="text-center text-[11px] uppercase tracking-[0.2em] text-[#B5A797] -mt-4 mb-8">
               {shown.length} {shown.length === 1 ? "recipe" : "recipes"}
             </p>
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6">

@@ -8,13 +8,15 @@ import { useZuri } from "@/lib/data/context";
 import { Recipe, SEASONS } from "@/lib/types";
 import { todayDateString } from "@/lib/nutrition";
 import { recipeDiets, totalMinutes } from "@/lib/recipes";
-import { Eyebrow, MODE_STYLE, ModeChip, Paper, RecipePhoto } from "@/components/cookbook/ui";
+import { ACCENTS, Eyebrow, MODE_STYLE, ModeChip, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
     <div className="text-center px-2">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A7C70]">{label}</p>
-      <p className="mt-1.5 font-serif text-lg font-semibold text-[#2B211B]">{value}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B5A797]">{label}</p>
+      <p className="mt-1.5 font-serif text-lg font-semibold" style={{ color: color ?? "#F6EFE4" }}>
+        {value}
+      </p>
     </div>
   );
 }
@@ -91,14 +93,14 @@ export default function RecipeDetailPage() {
     <Paper className="print:bg-white">
       <article className="max-w-2xl mx-auto">
         {/* Breadcrumb */}
-        <nav className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A7C70] print:hidden">
-          <Link href="/cookbook" className="hover:text-[#2B211B]">
+        <nav className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B5A797] print:hidden">
+          <Link href="/cookbook" className="hover:text-[#FFC531]">
             Cookbook
           </Link>
           {firstMode && (
             <>
               <span className="mx-2">/</span>
-              <span>{MODE_STYLE[firstMode].label}</span>
+              <span style={{ color: MODE_STYLE[firstMode].color }}>{MODE_STYLE[firstMode].label}</span>
             </>
           )}
         </nav>
@@ -113,22 +115,22 @@ export default function RecipeDetailPage() {
           <h1 className="mt-5 font-serif text-[34px] sm:text-[46px] leading-[1.08] font-semibold tracking-[-0.01em]">
             {recipe.title}
           </h1>
-          <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#6B5D52]">{recipe.description}</p>
-          <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#8A7C70]">
+          <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#CDBFAF]">{recipe.description}</p>
+          <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#B5A797]">
             {recipe.region}
             {diets.vegan ? " · Vegan" : diets.vegetarian ? " · Vegetarian" : ""}
           </p>
           <div className="mt-6 flex justify-center gap-3 print:hidden">
             <a
               href="#recipe-card"
-              className="rounded-full bg-[#2B211B] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FBF7F1] hover:bg-clay-600 transition-colors"
+              className="rounded-full bg-[#FF6B3D] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#2A0E04] hover:bg-[#FFC531] transition-colors"
             >
               Jump to recipe ↓
             </a>
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-full border border-[#2B211B]/25 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#2B211B] hover:border-[#2B211B] transition-colors"
+              className="rounded-full border border-white/25 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F6EFE4] hover:border-white transition-colors"
             >
               Print
             </button>
@@ -146,24 +148,24 @@ export default function RecipeDetailPage() {
         {/* Recipe card */}
         <section
           id="recipe-card"
-          className="mt-10 scroll-mt-24 border border-[#E7DCCD] bg-white px-5 py-8 sm:px-10 sm:py-10 shadow-[0_20px_60px_-30px_rgba(43,33,27,0.25)]"
+          className="relative mt-10 scroll-mt-24 border border-white/[0.09] bg-[#1F1915] px-5 py-8 sm:px-10 sm:py-10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] print:bg-white print:text-black"
         >
           <div className="text-center">
-            <Eyebrow>Recipe</Eyebrow>
+            <Eyebrow color="#FFC531">Recipe</Eyebrow>
             <h2 className="mt-3 font-serif text-[26px] sm:text-3xl font-semibold leading-tight">{recipe.title}</h2>
           </div>
 
-          <div className="mt-7 grid grid-cols-4 divide-x divide-[#EFE6DA] border-y border-[#EFE6DA] py-4">
-            <Stat label="Prep" value={`${recipe.prepMinutes}m`} />
-            <Stat label="Cook" value={`${recipe.cookMinutes}m`} />
-            <Stat label="Total" value={`${totalMinutes(recipe)}m`} />
-            <Stat label="Serves" value={String(recipe.servings)} />
+          <div className="mt-7 grid grid-cols-4 divide-x divide-white/[0.09] border-y border-white/[0.09] py-4">
+            <Stat label="Prep" value={`${recipe.prepMinutes}m`} color={ACCENTS[0]} />
+            <Stat label="Cook" value={`${recipe.cookMinutes}m`} color={ACCENTS[1]} />
+            <Stat label="Total" value={`${totalMinutes(recipe)}m`} color={ACCENTS[2]} />
+            <Stat label="Serves" value={String(recipe.servings)} color={ACCENTS[3]} />
           </div>
 
           <div className="mt-9">
             <h3 className="font-serif text-xl font-semibold">Ingredients</h3>
-            <p className="mt-1 text-[12px] text-[#8A7C70] print:hidden">Tap an ingredient to tick it off.</p>
-            <ul className="mt-4 divide-y divide-[#F1E9DE]">
+            <p className="mt-1 text-[12px] text-[#B5A797] print:hidden">Tap an ingredient to tick it off.</p>
+            <ul className="mt-4 divide-y divide-white/[0.07]">
               {recipe.ingredients.map((ing, i) => (
                 <li key={i}>
                   <button
@@ -175,12 +177,12 @@ export default function RecipeDetailPage() {
                     <span
                       className={clsx(
                         "mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] flex items-center justify-center transition-colors",
-                        done.has(i) ? "border-forest-500 bg-forest-500" : "border-[#CDBFAF]"
+                        done.has(i) ? "border-[#3DDC97] bg-[#3DDC97]" : "border-white/30"
                       )}
                       aria-hidden
                     >
                       {done.has(i) && (
-                        <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="2">
+                        <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-[#04261A]" fill="none" stroke="currentColor" strokeWidth="2.2">
                           <path d="m2.5 6.5 2.2 2.2 4.8-5" />
                         </svg>
                       )}
@@ -188,7 +190,7 @@ export default function RecipeDetailPage() {
                     <span
                       className={clsx(
                         "text-[15px] leading-relaxed",
-                        done.has(i) ? "text-[#A89A8D] line-through" : "text-[#3B2F27]"
+                        done.has(i) ? "text-[#8E7F72] line-through" : "text-[#EDE3D6]"
                       )}
                     >
                       {ing}
@@ -204,26 +206,29 @@ export default function RecipeDetailPage() {
             <ol className="mt-5 space-y-6">
               {recipe.steps.map((step, i) => (
                 <li key={i} className="flex gap-4">
-                  <span className="font-serif text-[28px] leading-none font-semibold text-clay-500 w-7 shrink-0 text-right">
+                  <span
+                    className="font-serif text-[28px] leading-none font-semibold w-7 shrink-0 text-right"
+                    style={{ color: ACCENTS[i % ACCENTS.length] }}
+                  >
                     {i + 1}
                   </span>
-                  <p className="text-[15px] leading-relaxed text-[#3B2F27] pt-1">{step}</p>
+                  <p className="text-[15px] leading-relaxed text-[#EDE3D6] pt-1">{step}</p>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="mt-10 bg-[#FBF7F1] px-5 py-6">
-            <h3 className="text-center text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8A7C70]">
+          <div className="mt-10 bg-[#2A221D] border border-white/[0.06] px-5 py-6">
+            <h3 className="text-center text-[11px] font-semibold uppercase tracking-[0.26em] text-[#B5A797]">
               Nutrition per serving
             </h3>
-            <div className="mt-4 grid grid-cols-4 divide-x divide-[#EAE0D3]">
-              <Stat label="Kcal" value={String(Math.round(recipe.caloriesPerServing))} />
-              <Stat label="Protein" value={`${recipe.proteinG}g`} />
-              <Stat label="Carbs" value={`${recipe.carbsG}g`} />
-              <Stat label="Fat" value={`${recipe.fatG}g`} />
+            <div className="mt-4 grid grid-cols-4 divide-x divide-white/[0.09]">
+              <Stat label="Kcal" value={String(Math.round(recipe.caloriesPerServing))} color={ACCENTS[0]} />
+              <Stat label="Protein" value={`${recipe.proteinG}g`} color={ACCENTS[2]} />
+              <Stat label="Carbs" value={`${recipe.carbsG}g`} color={ACCENTS[1]} />
+              <Stat label="Fat" value={`${recipe.fatG}g`} color={ACCENTS[3]} />
             </div>
-            <p className="mt-4 text-center text-[11px] text-[#8A7C70]">
+            <p className="mt-4 text-center text-[11px] text-[#B5A797]">
               Good for {recipe.seasons.map((s) => SEASONS[s].name).join(", ")}.
             </p>
           </div>
@@ -232,7 +237,7 @@ export default function RecipeDetailPage() {
             type="button"
             onClick={logThisMeal}
             disabled={logging}
-            className="mt-8 w-full rounded-full bg-clay-500 py-4 text-[12px] font-bold uppercase tracking-[0.22em] text-white hover:bg-clay-600 transition-colors disabled:opacity-60 print:hidden"
+            className="mt-8 w-full rounded-full py-4 text-[12px] font-bold uppercase tracking-[0.22em] text-[#2A0E04] transition-[filter] hover:brightness-110 disabled:opacity-60 print:hidden" style={{ background: "linear-gradient(90deg, #FF6B3D, #FFC531)" }}
           >
             {logging ? "Adding to your Plate…" : "Log this to today's Plate"}
           </button>
@@ -241,16 +246,14 @@ export default function RecipeDetailPage() {
         {/* You might also like */}
         {related.length > 0 && (
           <section className="mt-16 print:hidden">
-            <div className="flex items-center gap-4 mb-8">
-              <span className="h-px flex-1 bg-[#E7DCCD]" />
-              <h2 className="text-[13px] font-semibold uppercase tracking-[0.32em]">You might also like</h2>
-              <span className="h-px flex-1 bg-[#E7DCCD]" />
+            <div className="mb-8">
+              <SectionRule>You might also like</SectionRule>
             </div>
             <div className="grid grid-cols-3 gap-3 sm:gap-5">
               {related.map((r) => (
                 <Link key={r.id} href={`/cookbook/${r.slug}`} className="group block text-center">
                   <RecipePhoto recipe={r} sizes="(min-width: 640px) 220px, 33vw" className="aspect-[4/5]" />
-                  <p className="mt-2.5 font-serif text-[14px] sm:text-base font-semibold leading-snug group-hover:text-clay-600">
+                  <p className="mt-2.5 font-serif text-[14px] sm:text-base font-semibold leading-snug group-hover:text-[#FFC531]">
                     {r.title}
                   </p>
                 </Link>
