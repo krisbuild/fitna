@@ -260,6 +260,7 @@ export const COOKBOOK: Recipe[] = [
       2: `${Y}/step-2.jpg`,
       6: `${Y}/step-3.jpg`,
       7: `${Y}/step-peppers.jpg`,
+      8: `${Y}/step-eggs.jpg`,
     },
   },
 ];
