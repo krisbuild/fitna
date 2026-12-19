@@ -313,7 +313,9 @@ export const COOKBOOK: Recipe[] = [
     ],
     steps: [
       // Prepare
-      "Blend the base. Blend the tomatoes, red bell peppers, scotch bonnets, onion and garlic until smooth.",
+      "Prep the vegetables. Wash the tomatoes, all the bell peppers and the scotch bonnets. Deseed the red bell peppers and roughly chop one onion for the base.",
+      "Optional: oven-grill for a smoky flavour. Heat the oven to 200°C (180°C fan). Halve the tomatoes and red bell peppers and spread them on a foil-lined tray with the chopped onion, garlic and whole scotch bonnets. Grill for 25–30 minutes, turning once, until the skins are blistered and charred at the edges. Keep all the tray juices.",
+      "Blend the base. Blend the tomatoes, red bell peppers, scotch bonnets, onion and garlic (fresh or oven-grilled, with any tray juices) until smooth.",
       "Season the chicken with the curry, thyme, ½ stock cube and a pinch of salt.",
       "Slice the vegetables. Slice the bell peppers and carrot into thin strips and keep them aside.",
       // Cook
@@ -331,11 +333,12 @@ export const COOKBOOK: Recipe[] = [
     tags: ["pasta", "staple", "one-pot", "high-protein"],
     stepGroups: [
       { title: "Prepare", start: 0 },
-      { title: "Cook", start: 3 },
-      { title: "Serve", start: 10 },
+      { title: "Cook", start: 5 },
+      { title: "Serve", start: 12 },
     ],
     stepImages: {
-      0: `${JP}/step-1.jpg`,
+      0: `${JP}/step-veg.jpg`,
+      2: `${JP}/step-1.jpg`,
     },
   },
 ];
