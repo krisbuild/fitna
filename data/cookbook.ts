@@ -5,6 +5,7 @@ import { Recipe } from "@/lib/types";
 // Only add a recipe here once it has been agreed.
 
 const J = "/images/cookbook/jollof";
+const O = "/images/cookbook/ofada";
 
 export const COOKBOOK: Recipe[] = [
   {
@@ -99,6 +100,83 @@ export const COOKBOOK: Recipe[] = [
       13: `${J}/step-6.jpg`,
       14: `${J}/step-7.jpg`,
       18: `${J}/step-8.jpg`,
+    },
+  },
+  {
+    id: "cb-ofada-sauce",
+    slug: "ofada-rice-ofada-sauce-assorted-meat",
+    title: "Ofada Rice & Ofada Sauce with Assorted Meat",
+    description:
+      "Nutty native ofada rice with fiery red Ofada sauce: coarse red peppers and scotch bonnet fried in traditionally bleached palm oil with iru, loaded with beef, shaki, cow foot, smoked catfish and boiled eggs.",
+    seasons: ["build"],
+    region: "South West",
+    emoji: "🫑",
+    image: `${O}/hero.jpg`,
+    prepMinutes: 30,
+    cookMinutes: 120,
+    servings: 5,
+    caloriesPerServing: 1030,
+    proteinG: 60,
+    carbsG: 97,
+    fatG: 46,
+    ingredients: [
+      // Rice
+      "2 cups (400g) ofada rice",
+      // Assorted meat & fish
+      "400g cow foot, cut into pieces",
+      "300g shaki (tripe), cleaned and cut into strips",
+      "300g beef, cut into chunks",
+      "150g smoked catfish",
+      "1 onion, sliced, 1 stock cube and salt (for the meat)",
+      "5 eggs",
+      // Ofada sauce
+      "6 red bell peppers (tatashe), deseeded",
+      "4–6 scotch bonnets (ata rodo), to taste",
+      "4–5 green ata rodo, for a little green fleck and extra heat",
+      "1 onion for blending, plus 1 onion sliced for frying",
+      "⅓ cup palm oil",
+      "2 tbsp iru (locust beans), rinsed",
+      "2 tbsp ground crayfish",
+      "1 stock cube and salt, to taste",
+      // Dodo (fried plantain)
+      "2 ripe plantains (yellow with black spots)",
+      "Vegetable oil, for frying, and a pinch of salt",
+      "Optional: uma (moimoi) or banana leaves, to serve",
+    ],
+    steps: [
+      // Rice
+      "Pick the rice. Spread the ofada on a tray and pick out any small stones, chaff and dark grains.",
+      "Wash the rice. Wash it in a bowl of water 4–5 times, rubbing the grains, until the water runs fairly clear.",
+      "Parboil. Cover the rice with water, boil for 10 minutes, then drain and rinse. This removes the strong raw smell.",
+      "Cook the rice. Return it to the pot with fresh water about 2cm above the rice and a pinch of salt. Cover and cook on medium-low for 30–40 minutes until tender with a slight bite; ofada stays a little firm. Drain any leftover water.",
+      // Meat & fish
+      "Clean the meats. Scrape and wash the cow foot and shaki well under running water, then rinse the beef.",
+      "Cook the cow foot first. It's the toughest. Put it in a pot with the sliced onion, crumbled stock cube, a pinch of salt and water to cover. Boil for 45 minutes.",
+      "Add the shaki and beef. Add them to the cow foot, top up with water if needed and simmer for 30–40 minutes more, until everything is tender. Keep the stock.",
+      "Prepare the fish. Soak the smoked catfish in hot salted water for 10 minutes to soften and clean it, remove the bones, and break it into chunks.",
+      "Boil the eggs. Boil for 10 minutes, cool in cold water, then peel.",
+      // Ofada sauce
+      "Blend coarsely. Pulse the red bell peppers, scotch bonnets, green ata rodo and 1 onion until rough and grainy, not smooth. You should see bits of pepper; that texture is what makes Ofada sauce.",
+      "Dry the blend. Boil it uncovered for 10–15 minutes, stirring now and then, until most of the water has evaporated.",
+      "Bleach the palm oil. Pour it into a clean, dry pot, cover and heat on medium-low for about 10 minutes, until it changes from deep red to pale and clear. Open the windows and turn on the extractor; it smokes. Never leave it unattended. Turn off the heat and let it cool for 3–5 minutes before adding anything.",
+      "Fry the onion and iru. Return the pot to medium heat, add the sliced onion and stir for 2 minutes, then add the iru and fry for 1 minute until fragrant.",
+      "Fry the pepper. Add the dried pepper blend and fry for 15–20 minutes, stirring often, until it turns deep red-orange and the oil rises to the top.",
+      "Season. Add the crayfish, stock cube and salt, plus a splash of the meat stock. Taste and adjust.",
+      "Add the meat and fish. Stir in the cow foot, shaki, beef and catfish and simmer for 10 minutes so they soak up the stew.",
+      "Add the eggs. Nestle the boiled eggs into the stew and simmer for 2 minutes more.",
+      // Serve
+      "Fry the plantain. Peel the plantains and cut them into slices about 1cm thick, straight or on the diagonal. Sprinkle with a pinch of salt. Heat about 2cm of vegetable oil in a frying pan on medium heat and fry the slices for 2–3 minutes on each side, until golden with caramelised dark-brown edges. Drain on kitchen paper.",
+      "Serve. Lay uma or banana leaves on each plate, add a portion of ofada and spoon the Ofada sauce over with a mix of meat, fish and an egg. Add a handful of dodo on the side.",
+    ],
+    tags: ["traditional", "native-rice", "assorted-meat", "high-protein"],
+    stepGroups: [
+      { title: "Prepare the rice", start: 0 },
+      { title: "Cook the assorted meat & fish", start: 4 },
+      { title: "Make the Ofada sauce", start: 9 },
+      { title: "Serve", start: 17 },
+    ],
+    stepImages: {
+      0: `${O}/step-1.jpg`,
     },
   },
 ];
