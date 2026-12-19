@@ -266,9 +266,9 @@ export const COOKBOOK: Recipe[] = [
   {
     id: "cb-jollof-pasta",
     slug: "jollof-pasta-chicken",
-    title: "Jollof Pasta with Chicken",
+    title: "Jollof Pasta with Chicken & Plantain",
     description:
-      "A nice Nigerian staple: spaghetti cooked in a rich tomato and pepper base with chicken and colourful bell peppers.",
+      "A nice Nigerian staple: spaghetti cooked in a rich tomato and pepper base with chicken and colourful bell peppers, served with fried plantain.",
     history:
       "Jollof pasta is a Nigerian home twist on jollof rice: the same tomato and pepper base, cooked with spaghetti instead of rice. Spaghetti became an everyday food in Nigerian homes because it is affordable and quick to cook, and cooks began making it the jollof way. Today it is a much-loved staple, enjoyed for lunch or dinner.",
     seasons: ["build"],
@@ -278,10 +278,10 @@ export const COOKBOOK: Recipe[] = [
     prepMinutes: 20,
     cookMinutes: 40,
     servings: 4,
-    caloriesPerServing: 740,
-    proteinG: 36,
-    carbsG: 104,
-    fatG: 18,
+    caloriesPerServing: 910,
+    proteinG: 37,
+    carbsG: 132,
+    fatG: 25,
     ingredients: [
       // Pepper base
       "4 plum tomatoes",
@@ -307,6 +307,9 @@ export const COOKBOOK: Recipe[] = [
       "1 green, 1 yellow and 1 orange bell pepper, sliced into thin strips",
       "1 carrot, cut into thin sticks",
       "Optional: 2 spring onions, sliced",
+      // Dodo (fried plantain)
+      "2 ripe plantains (yellow with black spots)",
+      "Vegetable oil, for frying, and a pinch of salt",
     ],
     steps: [
       // Prepare
@@ -322,7 +325,8 @@ export const COOKBOOK: Recipe[] = [
       "Add the spaghetti. Break it in half, push it into the sauce and stir. Cover and cook on low for 12–15 minutes, stirring now and then so it doesn’t stick, until the liquid is absorbed and the pasta is tender.",
       "Add the chicken and vegetables. Stir in the chicken, bell pepper strips and carrot, and cook for 3 minutes so they stay bright and slightly crunchy.",
       // Serve
-      "Serve topped with spring onions, if using.",
+      "Fry the plantain. Peel the plantains and cut them into slices about 1cm thick, straight or on the diagonal. Sprinkle with a pinch of salt. Heat about 2cm of vegetable oil in a frying pan on medium heat and fry the slices for 2–3 minutes on each side, until golden with caramelised dark-brown edges. Drain on kitchen paper.",
+      "Serve the jollof pasta topped with spring onions, if using, with the dodo on the side.",
     ],
     tags: ["pasta", "staple", "one-pot", "high-protein"],
     stepGroups: [
