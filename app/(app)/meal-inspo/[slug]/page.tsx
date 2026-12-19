@@ -61,9 +61,11 @@ export default function RecipeDetailPage() {
             {recipe.seasons.map((s) => (
               <span
                 key={s}
-                className="text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm"
+                className="text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-md shadow-sm"
                 style={{
-                  backgroundColor: `${SEASONS[s].color}33`,
+                  // Dark backing + coloured border so the tag stays readable on bright photos.
+                  backgroundColor: "rgba(15, 11, 9, 0.78)",
+                  border: `1px solid ${SEASONS[s].color}`,
                   color: SEASONS[s].color,
                 }}
               >
