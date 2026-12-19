@@ -28,6 +28,7 @@ Everything in the app reshapes around the user's Mode:
 - **The Plate** — daily food log, built on a Nigerian/West African food database (jollof, egusi, moi moi, suya, amala, etc.) with real local portions, plus custom food entry.
 - **Meal Script** — an AI-generated daily meal plan built from the user's Mode and Fuel Target (calorie target), with a deterministic rule-based fallback so it works even without an AI key.
 - **Meal Inspo** — a browsable cookbook of healthier takes on classic Nigerian dishes (grilled instead of fried, portioned instead of guessed), tagged by Mode, with real food photography where available.
+- **Cookbook** — every recipe in one place: search by dish or ingredient, filter by Mode, high protein, 30 minutes or less, breakfast, vegetarian or vegan (worked out from each recipe's ingredients), and open the full recipe. Dishes without a photo get a card in their Mode's colours.
 - **Kitchen** — tell it what ingredients you actually have (type or tap-pick) and it builds a real Nigerian meal around them, portioned to the user's Mode and Fuel Target. Same AI-with-rule-based-fallback pattern as Meal Script: the fallback scores Meal Inspo's recipe dataset by ingredient overlap so it's never a dead end offline. Suggestions are saveable so a good match doesn't vanish after the session.
 - **Journey** — weight trend and progress tracking.
 - **Coach** — an AI chat coach grounded in Nigerian food and the user's own targets, with a rule-based fallback for offline/no-API-key use.
@@ -78,7 +79,7 @@ cp .env.example .env.local
 
 ```
 app/                 Next.js routes (App Router)
-  (app)/              Authenticated app shell: dashboard, plate, kitchen, journey, coach, settings
+  (app)/              Authenticated app shell: dashboard, plate, meal-inspo, cookbook, kitchen, journey, coach, settings
   api/                 API routes: meal-script generation, coach chat
   onboarding/          Onboarding wizard
   login/, signup/      Supabase auth (only active once Supabase is configured)

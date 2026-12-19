@@ -14,10 +14,11 @@ import {
 import { Profile, SEASONS } from "@/lib/types";
 import { SeasonBadge } from "@/components/ui/SeasonBadge";
 
-const NAV_ITEMS = [
+// `also` lists other pages that keep this tab highlighted.
+const NAV_ITEMS: { href: string; label: string; icon: typeof IconHome; also?: string[] }[] = [
   { href: "/dashboard", label: "Today", icon: IconHome },
   { href: "/plate", label: "Plate", icon: IconPlate },
-  { href: "/meal-inspo", label: "Meal Inspo", icon: IconBook },
+  { href: "/meal-inspo", label: "Meal Inspo", icon: IconBook, also: ["/cookbook"] },
   { href: "/journey", label: "Journey", icon: IconChart },
   { href: "/coach", label: "Coach", icon: IconChat },
 ];
@@ -62,7 +63,7 @@ export function AppShell({
         <div className="sm:flex sm:gap-8">
           <nav className="hidden sm:flex sm:flex-col sm:w-48 sm:shrink-0 gap-1 pt-1">
             {NAV_ITEMS.map((item) => {
-              const active = pathname?.startsWith(item.href);
+              const active = [item.href, ...(item.also ?? [])].some((h) => pathname?.startsWith(h));
               const Icon = item.icon;
               return (
                 <Link
@@ -88,7 +89,7 @@ export function AppShell({
       <nav className="sm:hidden fixed bottom-0 inset-x-0 z-20 bg-night-100/95 backdrop-blur border-t border-white/[0.08]">
         <div className="grid grid-cols-5">
           {NAV_ITEMS.map((item) => {
-            const active = pathname?.startsWith(item.href);
+            const active = [item.href, ...(item.also ?? [])].some((h) => pathname?.startsWith(h));
             const Icon = item.icon;
             return (
               <Link

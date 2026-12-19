@@ -6,7 +6,9 @@ import Image from "next/image";
 import { useZuri } from "@/lib/data/context";
 import { Recipe, SEASONS } from "@/lib/types";
 import { todayDateString } from "@/lib/nutrition";
+import Link from "next/link";
 import { IconClock } from "@/components/icons";
+import { recipeDiets } from "@/lib/recipes";
 
 export default function RecipeDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -46,6 +48,9 @@ export default function RecipeDetailPage() {
 
   return (
     <div className="max-w-2xl space-y-6">
+      <Link href="/cookbook" className="inline-flex items-center gap-1 text-sm text-cream-soft hover:text-cream">
+        ← Cookbook
+      </Link>
       {recipe.image ? (
         <div className="relative aspect-[16/10] w-full rounded-xl2 overflow-hidden">
           <Image
@@ -100,6 +105,10 @@ export default function RecipeDetailPage() {
         </div>
       )}
       <p className="text-cream-soft leading-relaxed">{recipe.description}</p>
+      <p className="text-xs text-cream-soft -mt-3">
+        {recipe.region}
+        {recipeDiets(recipe).vegan ? " · Vegan" : recipeDiets(recipe).vegetarian ? " · Vegetarian" : ""}
+      </p>
 
       <div className="card p-5 grid grid-cols-2 sm:grid-cols-5 gap-4 text-center">
         <div>
