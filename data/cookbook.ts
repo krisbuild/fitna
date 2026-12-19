@@ -132,10 +132,12 @@ export const COOKBOOK: Recipe[] = [
       // Ofada sauce
       "6 red bell peppers (tatashe), deseeded",
       "4–6 scotch bonnets (ata rodo), to taste",
-      "4–5 green ata rodo, for a little green fleck and extra heat",
+      "8–10 green ata rodo, for green fleck and extra heat",
+      "1 green bell pepper, deseeded",
       "1 onion for blending, plus 1 onion sliced for frying",
       "⅓ cup palm oil",
       "2 tbsp iru (locust beans), rinsed",
+      "Optional: 4–5 ehuru (calabash nutmeg) seeds",
       "2 tbsp ground crayfish",
       "1 stock cube and salt, to taste",
       // Dodo (fried plantain)
@@ -145,7 +147,7 @@ export const COOKBOOK: Recipe[] = [
     ],
     steps: [
       // Rice
-      "Pick the rice. Spread the ofada on a tray and pick out any small stones, chaff and dark grains.",
+      "Pick the rice. Spread the ofada thinly in a wide bowl or tray and pick out any small stones, chaff and dark grains.",
       "Wash the rice. Wash it in a bowl of water 4–5 times, rubbing the grains, until the water runs fairly clear.",
       "Parboil. Cover the rice with water, boil for 10 minutes, then drain and rinse. This removes the strong raw smell.",
       "Cook the rice. Return it to the pot with fresh water about 2cm above the rice and a pinch of salt. Cover and cook on medium-low for 30–40 minutes until tender with a slight bite; ofada stays a little firm. Drain any leftover water.",
@@ -156,10 +158,10 @@ export const COOKBOOK: Recipe[] = [
       "Prepare the fish. Soak the smoked catfish in hot salted water for 10 minutes to soften and clean it, remove the bones, and break it into chunks.",
       "Boil the eggs. Boil for 10 minutes, cool in cold water, then peel.",
       // Ofada sauce
-      "Blend coarsely. Pulse the red bell peppers, scotch bonnets, green ata rodo and 1 onion until rough and grainy, not smooth. You should see bits of pepper; that texture is what makes Ofada sauce.",
+      "Blend coarsely. Pulse the red bell peppers, green bell pepper, scotch bonnets, green ata rodo and 1 onion until rough and grainy, not smooth. You should see bits of pepper; that texture is what makes Ofada sauce.",
       "Dry the blend. Boil it uncovered for 10–15 minutes, stirring now and then, until most of the water has evaporated.",
       "Bleach the palm oil. Pour it into a clean, dry pot, cover and heat on medium-low for about 10 minutes, until it changes from deep red to pale and clear. Open the windows and turn on the extractor; it smokes. Never leave it unattended. Turn off the heat and let it cool for 3–5 minutes before adding anything.",
-      "Fry the onion and iru. Return the pot to medium heat, add the sliced onion and stir for 2 minutes, then add the iru and fry for 1 minute until fragrant.",
+      "Fry the onion and iru, plus ehuru if using. Optional ehuru: while the oil cools, toast the seeds in a dry pan for 1–2 minutes until fragrant, crack off the shells and grind. Return the pot to medium heat, add the sliced onion and stir for 2 minutes, then add the iru and the ground ehuru and fry for 1 minute until fragrant.",
       "Fry the pepper. Add the dried pepper blend and fry for 15–20 minutes, stirring often, until it turns deep red-orange and the oil rises to the top.",
       "Season. Add the crayfish, stock cube and salt, plus a splash of the meat stock. Taste and adjust.",
       "Add the meat and fish. Stir in the cow foot, shaki, beef and catfish and simmer for 10 minutes so they soak up the stew.",
@@ -177,6 +179,13 @@ export const COOKBOOK: Recipe[] = [
     ],
     stepImages: {
       0: `${O}/step-1.jpg`,
+      3: `${O}/step-2.jpg`,
+      6: `${O}/step-3.jpg`,
+      7: `${O}/step-4.jpg`,
+      9: `${O}/step-5.jpg`,
+      11: `${O}/step-6.jpg`,
+      13: `${O}/step-7.jpg`,
+      16: `${O}/step-8.jpg`,
     },
   },
 ];
