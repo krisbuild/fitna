@@ -49,12 +49,23 @@ function parseIngredient(raw: string): ParsedIngredient {
   return { optional, qty, qtyNote, name, note };
 }
 
+/** Entries written as "## Name" are section headings, not ingredients. */
+export function isHeading(raw: string) {
+  return raw.startsWith("## ");
+}
+
+function headingText(raw: string) {
+  return raw.slice(3).trim();
+}
+
 export function IngredientsPanel({ ingredients, servings }: { ingredients: string[]; servings: number }) {
   const [copied, setCopied] = useState(false);
 
   async function copyList() {
     try {
-      await navigator.clipboard.writeText(ingredients.map((i) => `• ${i}`).join("\n"));
+      await navigator.clipboard.writeText(
+        ingredients.map((i) => (isHeading(i) ? `\n${headingText(i)}` : `• ${i}`)).join("\n").trim()
+      );
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -75,7 +86,7 @@ export function IngredientsPanel({ ingredients, servings }: { ingredients: strin
         </div>
         <div className="flex shrink-0 gap-1.5">
           <span className="rounded-full bg-[#FFC531]/15 px-3 py-1 text-[11px] font-medium text-[#FFC531]">
-            {ingredients.length} items
+            {ingredients.filter((i) => !isHeading(i)).length} items
           </span>
           <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-[#CDBFAF]">
             Serves {servings}
@@ -85,6 +96,16 @@ export function IngredientsPanel({ ingredients, servings }: { ingredients: strin
 
       <ul className="relative mt-5 grid gap-2.5">
         {ingredients.map((raw, i) => {
+          if (isHeading(raw)) {
+            return (
+              <li key={i} className={i === 0 ? "mt-0" : "mt-3"}>
+                <p className="flex items-center gap-3 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#FFC531]">
+                  {headingText(raw)}
+                  <span aria-hidden className="h-px flex-1 bg-white/10" />
+                </p>
+              </li>
+            );
+          }
           const ing = parseIngredient(raw);
           const color = ACCENTS[i % ACCENTS.length];
           return (

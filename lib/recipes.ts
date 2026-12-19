@@ -24,7 +24,7 @@ export interface RecipeDiets {
 
 export function recipeDiets(recipe: Recipe): RecipeDiets {
   // Optional extras ("optional: smoked fish") don't make a dish non-vegetarian.
-  const text = recipe.ingredients.filter((i) => !/^\s*optional/i.test(i)).join(" \n ");
+  const text = recipe.ingredients.filter((i) => !/^\s*optional/i.test(i) && !i.startsWith("## ")).join(" \n ");
   const vegetarian = !hasWord(text, MEAT_AND_FISH);
   // Dairy cheese isn't vegan, but soy cheese (soy wara / tofu) is.
   const dairyCheese = /\bcheese\b/i.test(text.replace(/soy\s+(wara|cheese)[^\n]*/gi, ""));
