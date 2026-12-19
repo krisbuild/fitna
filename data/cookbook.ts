@@ -200,9 +200,9 @@ export const COOKBOOK: Recipe[] = [
     slug: "boiled-yam-egg-sauce",
     title: "Boiled Yam & Egg Sauce",
     description:
-      "The classic Nigerian breakfast: soft, fluffy boiled white yam with a quick egg sauce of fresh tomatoes, scotch bonnet and onion with strips of red, green, yellow and orange bell pepper and optional ugu, folded into big soft curds.",
+      "A nice Nigerian staple: soft boiled yam with a colourful egg sauce of tomatoes and bell peppers.",
     history:
-      "West Africa grows most of the world’s yams, and Nigeria alone grows about two-thirds of them; people here have farmed yams for thousands of years. Yam is so important that Igbo communities celebrate it every year at the New Yam Festival (Iri Ji). Boiled yam with egg sauce is one of the most loved Nigerian breakfasts, eaten in homes across the country, from student hostels to Sunday mornings.",
+      "West Africa grows most of the world’s yams, and Nigeria alone grows about two-thirds of them; people here have farmed yams for thousands of years. Yam is so important that Igbo communities celebrate it every year at the New Yam Festival (Iri Ji). Boiled yam with egg sauce is a much-loved Nigerian staple, enjoyed for lunch or dinner in homes across the country.",
     seasons: ["glow"],
     region: "Nationwide",
     emoji: "🍳",
@@ -231,7 +231,6 @@ export const COOKBOOK: Recipe[] = [
       "1 stock cube",
       "Salt, to taste",
       "Optional: 2 spring onions, sliced",
-      "Optional: a handful of ugu (fluted pumpkin leaves) or spinach, chopped",
     ],
     steps: [
       // Prepare the yam
@@ -239,17 +238,17 @@ export const COOKBOOK: Recipe[] = [
       "Wash. Rinse the pieces in cold water to remove the slimy starch.",
       "Boil. Cover with water, add the salt and boil for 15–20 minutes, until a fork slides in easily. Drain.",
       // Egg sauce
-      "Chop the vegetables. Dice the tomatoes and onion, finely chop the scotch bonnet, and chop the ugu or spinach if using. Slice the red, green, yellow and orange bell peppers separately into thin strips and keep them aside.",
+      "Chop the vegetables. Dice the tomatoes and onion and finely chop the scotch bonnet. Slice the red, green, yellow and orange bell peppers separately into thin strips and keep them aside.",
       "Whisk the eggs with a pinch of salt.",
       "Fry the onion. Heat the oil and fry the onion for 2 minutes, until soft.",
       "Fry the tomato. Add the tomatoes, scotch bonnet, stock cube and salt. Fry for 8–10 minutes, until the tomatoes break down, the water cooks off and the oil shows.",
       "Add the bell peppers. Stir in the sliced red, green, yellow and orange peppers and fry for 2–3 minutes, so they soften a little but stay bright and slightly crunchy.",
       "Add the eggs. Pour them in, leave for 30 seconds, then gently fold into big soft curds for 2–3 minutes. Don’t overcook them.",
-      "Finish. Stir in the ugu or spinach and the spring onions, if using, and cook for 1 minute until the leaves just wilt.",
+      "Finish with the spring onions, if using.",
       // Serve
       "Serve the yam with the egg sauce spooned over or beside it.",
     ],
-    tags: ["breakfast", "quick", "classic", "vegetarian"],
+    tags: ["staple", "quick", "classic", "vegetarian"],
     stepGroups: [
       { title: "Prepare the yam", start: 0 },
       { title: "Make the egg sauce", start: 3 },
