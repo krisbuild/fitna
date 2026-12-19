@@ -92,6 +92,7 @@ export const COOKBOOK: Recipe[] = [
     ],
     stepImages: {
       0: `${J}/step-1.jpg`,
+      1: `${J}/step-roast.jpg`,
       2: `${J}/step-2.jpg`,
       7: `${J}/step-4.jpg`,
       10: `${J}/step-5.jpg`,
