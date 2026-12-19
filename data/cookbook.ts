@@ -152,7 +152,7 @@ export const COOKBOOK: Recipe[] = [
       "Parboil. Cover the rice with water, boil for 10 minutes, then drain and rinse. This removes the strong raw smell.",
       "Cook the rice. Return it to the pot with fresh water about 2cm above the rice and a pinch of salt. Cover and cook on medium-low for 30–40 minutes until tender with a slight bite; ofada stays a little firm. Drain any leftover water.",
       // Meat & fish
-      "Clean the meats. Scrape and wash the cow foot and shaki well under running water, then rinse the beef. If you prefer, scrub them with a handful of salt as you wash, then rinse well.",
+      "Clean the meats. Scrape and wash the cow foot and shaki well under running water. Wash the beef too; if you prefer, rub it with a handful of salt as you wash, then rinse well.",
       "Cook the cow foot first. It's the toughest. Put it in a pot with the sliced onion, crumbled stock cube, a pinch of salt and water to cover. Boil for 45 minutes.",
       "Add the shaki and beef. Add them to the cow foot, top up with water if needed and simmer for 30–40 minutes more, until everything is tender. Keep the stock.",
       "Prepare the fish. Soak the smoked catfish in hot salted water for 10 minutes to soften and clean it, remove the bones, and break it into chunks.",
