@@ -7,6 +7,7 @@ import { Recipe } from "@/lib/types";
 const J = "/images/cookbook/jollof";
 const O = "/images/cookbook/ofada";
 const Y = "/images/cookbook/yam-egg";
+const JP = "/images/cookbook/jollof-pasta";
 
 export const COOKBOOK: Recipe[] = [
   {
@@ -261,6 +262,74 @@ export const COOKBOOK: Recipe[] = [
       7: `${Y}/step-peppers.jpg`,
       8: `${Y}/step-eggs.jpg`,
     },
+  },
+  {
+    id: "cb-jollof-pasta",
+    slug: "jollof-pasta-chicken",
+    title: "Jollof Pasta with Chicken",
+    description:
+      "A nice Nigerian staple: spaghetti cooked in a rich tomato and pepper base with chicken and colourful bell peppers.",
+    history:
+      "Jollof pasta is a Nigerian home twist on jollof rice: the same tomato and pepper base, cooked with spaghetti instead of rice. Spaghetti became an everyday food in Nigerian homes because it is affordable and quick to cook, and cooks began making it the jollof way. Today it is a much-loved staple, enjoyed for lunch or dinner.",
+    seasons: ["build"],
+    region: "Nationwide",
+    emoji: "🍝",
+    image: `${JP}/hero.jpg`,
+    prepMinutes: 20,
+    cookMinutes: 40,
+    servings: 4,
+    caloriesPerServing: 740,
+    proteinG: 36,
+    carbsG: 104,
+    fatG: 18,
+    ingredients: [
+      // Pepper base
+      "4 plum tomatoes",
+      "2 red bell peppers (tatashe), deseeded",
+      "1–2 scotch bonnets (ata rodo), to taste",
+      "1 onion, roughly chopped",
+      "2 cloves garlic",
+      // Chicken
+      "300g boneless chicken thighs, cut into bite-size pieces",
+      "1 tsp each curry powder and dried thyme, ½ stock cube and a pinch of salt (for the chicken)",
+      // Pot
+      "500g spaghetti",
+      "3 tbsp vegetable oil",
+      "1 onion, sliced",
+      "2 tbsp tomato paste",
+      "2 cups (480ml) chicken stock, plus about 1 cup water",
+      "2 stock cubes",
+      "1 tsp curry powder",
+      "1 tsp dried thyme",
+      "2 bay leaves",
+      "Salt, to taste",
+      // Vegetables
+      "1 green, 1 yellow and 1 orange bell pepper, sliced into thin strips",
+      "1 carrot, cut into thin sticks",
+      "Optional: 2 spring onions, sliced",
+    ],
+    steps: [
+      // Prepare
+      "Blend the base. Blend the tomatoes, red bell peppers, scotch bonnets, onion and garlic until smooth.",
+      "Season the chicken with the curry, thyme, ½ stock cube and a pinch of salt.",
+      "Slice the vegetables. Slice the bell peppers and carrot into thin strips and keep them aside.",
+      // Cook
+      "Fry the chicken. Heat the oil and fry the chicken for 6–8 minutes, until golden. Take it out and keep it aside.",
+      "Fry the onion. In the same oil, fry the sliced onion for 2 minutes.",
+      "Fry the tomato paste. Add the paste and fry for 3–5 minutes, stirring, until it darkens slightly.",
+      "Fry the base. Add the blend and fry for 15–20 minutes, stirring often, until the water cooks off and the oil rises.",
+      "Season. Add the stock, water, stock cubes, curry, thyme, bay leaves and salt, and bring to the boil.",
+      "Add the spaghetti. Break it in half, push it into the sauce and stir. Cover and cook on low for 12–15 minutes, stirring now and then so it doesn’t stick, until the liquid is absorbed and the pasta is tender.",
+      "Add the chicken and vegetables. Stir in the chicken, bell pepper strips and carrot, and cook for 3 minutes so they stay bright and slightly crunchy.",
+      // Serve
+      "Serve topped with spring onions, if using.",
+    ],
+    tags: ["pasta", "staple", "one-pot", "high-protein"],
+    stepGroups: [
+      { title: "Prepare", start: 0 },
+      { title: "Cook", start: 3 },
+      { title: "Serve", start: 10 },
+    ],
   },
 ];
 
