@@ -70,14 +70,14 @@ export function IngredientsPanel({ ingredients, servings }: { ingredients: strin
 
       <div className="relative flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FFC531]">The lineup</p>
+          <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#FFC531]">The lineup</p>
           <h3 className="mt-1 font-serif text-[26px] font-semibold leading-none">Ingredients</h3>
         </div>
         <div className="flex shrink-0 gap-1.5">
-          <span className="rounded-full bg-[#FFC531] px-3 py-1 text-[11px] font-extrabold text-[#2A1A04]">
+          <span className="rounded-full bg-[#FFC531]/15 px-3 py-1 text-[11px] font-medium text-[#FFC531]">
             {ingredients.length} items
           </span>
-          <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-bold text-[#F6EFE4]">
+          <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-[#CDBFAF]">
             Serves {servings}
           </span>
         </div>
@@ -93,23 +93,23 @@ export function IngredientsPanel({ ingredients, servings }: { ingredients: strin
               className="flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-2.5 pr-4 backdrop-blur-sm"
             >
               <div
-                className="flex h-[52px] w-[70px] shrink-0 flex-col items-center justify-center rounded-xl px-1.5 text-center leading-none"
-                style={{ backgroundColor: color, boxShadow: `0 8px 22px -10px ${color}` }}
+                className="flex h-[48px] w-[70px] shrink-0 flex-col items-center justify-center rounded-xl px-1.5 text-center leading-none"
+                style={{ backgroundColor: `${color}1F`, color }}
               >
                 {ing.qty ? (
-                  <span className="text-[13.5px] font-extrabold text-[#1A120D] whitespace-nowrap">{ing.qty}</span>
+                  <span className="text-[13.5px] font-medium whitespace-nowrap">{ing.qty}</span>
                 ) : (
-                  <span className="text-[18px] font-extrabold text-[#1A120D]">✦</span>
+                  <span className="text-[15px]">✦</span>
                 )}
                 {ing.qtyNote && (
-                  <span className="mt-1 text-[9.5px] font-bold text-[#1A120D]/70 whitespace-nowrap">{ing.qtyNote}</span>
+                  <span className="mt-1 text-[10px] opacity-75 whitespace-nowrap">{ing.qtyNote}</span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-semibold leading-snug text-[#F6EFE4]">
+                <p className="text-[15px] font-normal leading-snug text-[#EDE3D6]">
                   {ing.name}
                   {ing.optional && (
-                    <span className="ml-2 inline-block translate-y-[-1px] rounded-full bg-[#FF5FA2]/15 px-2 py-0.5 align-middle text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#FF8DBD]">
+                    <span className="ml-2 inline-block translate-y-[-1px] rounded-full bg-[#FF5FA2]/12 px-2 py-0.5 align-middle text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#FF8DBD]">
                       optional
                     </span>
                   )}
@@ -124,7 +124,7 @@ export function IngredientsPanel({ ingredients, servings }: { ingredients: strin
       <button
         type="button"
         onClick={copyList}
-        className="relative mt-4 w-full rounded-full border border-white/15 bg-white/[0.04] py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F6EFE4] transition-colors hover:border-[#FFC531] hover:text-[#FFC531] print:hidden"
+        className="relative mt-4 w-full rounded-full border border-white/15 bg-white/[0.04] py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#CDBFAF] transition-colors hover:border-[#FFC531] hover:text-[#FFC531] print:hidden"
       >
         {copied ? "Copied ✓" : "Copy shopping list"}
       </button>
