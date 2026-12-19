@@ -200,7 +200,7 @@ export const COOKBOOK: Recipe[] = [
     slug: "boiled-yam-egg-sauce",
     title: "Boiled Yam & Egg Sauce",
     description:
-      "The classic Nigerian breakfast: soft, fluffy boiled white yam with a quick egg sauce of fresh tomatoes, red and green bell peppers, scotch bonnet and onion, with optional ugu, folded into big soft curds.",
+      "The classic Nigerian breakfast: soft, fluffy boiled white yam with a quick egg sauce of fresh tomatoes, red, green, yellow and orange bell peppers, scotch bonnet and onion, with optional ugu, folded into big soft curds.",
     history:
       "West Africa grows most of the world’s yams, and Nigeria alone grows about two-thirds of them; people here have farmed yams for thousands of years. Yam is so important that Igbo communities celebrate it every year at the New Yam Festival (Iri Ji). Boiled yam with egg sauce is one of the most loved Nigerian breakfasts, eaten in homes across the country, from student hostels to Sunday mornings.",
     seasons: ["glow"],
@@ -210,9 +210,9 @@ export const COOKBOOK: Recipe[] = [
     prepMinutes: 15,
     cookMinutes: 25,
     servings: 4,
-    caloriesPerServing: 520,
+    caloriesPerServing: 535,
     proteinG: 14,
-    carbsG: 76,
+    carbsG: 79,
     fatG: 17,
     ingredients: [
       // Yam
@@ -223,6 +223,8 @@ export const COOKBOOK: Recipe[] = [
       "4 plum tomatoes (about 300g), diced",
       "1 red bell pepper (tatashe), diced",
       "1 green bell pepper, diced",
+      "1 yellow bell pepper, diced",
+      "1 orange bell pepper, diced",
       "1–2 scotch bonnets (ata rodo), finely chopped",
       "1 medium onion, diced",
       "3 tbsp vegetable oil",
@@ -237,10 +239,10 @@ export const COOKBOOK: Recipe[] = [
       "Wash. Rinse the pieces in cold water to remove the slimy starch.",
       "Boil. Cover with water, add the salt and boil for 15–20 minutes, until a fork slides in easily. Drain.",
       // Egg sauce
-      "Chop the vegetables. Dice the tomatoes, red and green bell peppers and onion, finely chop the scotch bonnet, and chop the ugu or spinach if using.",
+      "Chop the vegetables. Dice the tomatoes, all four bell peppers and onion, finely chop the scotch bonnet, and chop the ugu or spinach if using.",
       "Whisk the eggs with a pinch of salt.",
       "Fry the onion. Heat the oil and fry the onion for 2 minutes, until soft.",
-      "Fry the tomato and pepper. Add the tomatoes, red and green bell peppers, scotch bonnet, stock cube and salt. Fry for 8–10 minutes, until the tomatoes break down, the water cooks off and the oil shows.",
+      "Fry the tomato and pepper. Add the tomatoes, red, green, yellow and orange bell peppers, scotch bonnet, stock cube and salt. Fry for 8–10 minutes, until the tomatoes break down, the water cooks off and the oil shows.",
       "Add the eggs. Pour them in, leave for 30 seconds, then gently fold into big soft curds for 2–3 minutes. Don’t overcook them.",
       "Finish. Stir in the ugu or spinach and the spring onions, if using, and cook for 1 minute until the leaves just wilt.",
       // Serve
