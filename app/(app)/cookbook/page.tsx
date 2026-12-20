@@ -109,7 +109,11 @@ export default function CookbookPage() {
 
   const anyFilter = query.trim() !== "" || filters.size > 0 || shelf !== "all";
   const heading =
-    shelf === "all" ? "All recipes" : `${SHELVES.find((s) => s.id === shelf)?.label} recipes`;
+    shelf === "all"
+      ? "All recipes"
+      : shelf === "smoothie"
+        ? "Smoothie recipes"
+        : `${SHELVES.find((s) => s.id === shelf)?.label} recipes`;
 
   return (
     <Paper>
