@@ -426,6 +426,9 @@ export const COOKBOOK: Recipe[] = [
       { title: "Cook", start: 4 },
       { title: "Serve", start: 8 },
     ],
+    stepImages: {
+      2: `${AS}/step-mix.jpg`,
+    },
   },
 ];
 
