@@ -218,6 +218,21 @@ export default function RecipeDetailPage() {
               <Stat label="Carbs" value={`${recipe.carbsG}g`} color={ACCENTS[1]} />
               <Stat label="Fat" value={`${recipe.fatG}g`} color={ACCENTS[3]} />
             </div>
+            {recipe.moreNutrition && recipe.moreNutrition.length > 0 && (
+              <ul className="mt-5 border-t border-white/[0.08] pt-2">
+                {recipe.moreNutrition.map((n) => (
+                  <li
+                    key={n.label}
+                    className={`flex justify-between border-b border-white/[0.05] py-1.5 text-[13px] ${
+                      n.indent ? "pl-4 text-[#9A8B7D]" : "text-[#E4D8C8]"
+                    }`}
+                  >
+                    <span>{n.label}</span>
+                    <span className="tabular-nums">{n.value}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="mt-4 text-center text-[11px] text-[#B5A797]">
               Good for {recipe.seasons.map((s) => SEASONS[s].name).join(", ")}.
             </p>

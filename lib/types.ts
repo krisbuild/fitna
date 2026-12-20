@@ -210,6 +210,8 @@ export interface Recipe {
   ingredients: string[];
   steps: string[];
   tags: string[];
+  /** Extra nutrition facts per serving, shown as a compact list under the macros. */
+  moreNutrition?: { label: string; value: string; indent?: boolean }[];
   /** Photo for a step, keyed by the step's index in `steps`. */
   stepImages?: Record<number, string>;
   /** Stage headings in the method, each starting at a step index. */

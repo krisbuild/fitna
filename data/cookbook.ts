@@ -9,6 +9,7 @@ const O = "/images/cookbook/ofada";
 const Y = "/images/cookbook/yam-egg";
 const JP = "/images/cookbook/jollof-pasta";
 const AS = "/images/cookbook/asun-spaghetti";
+const SM = "/images/cookbook/smoothies";
 
 export const COOKBOOK: Recipe[] = [
   {
@@ -447,6 +448,7 @@ export const COOKBOOK: Recipe[] = [
     seasons: ["build"],
     region: "Nationwide",
     emoji: "🥑",
+    image: `${SM}/avocado-banana-pb.jpg`,
     prepMinutes: 5,
     cookMinutes: 0,
     servings: 1,
@@ -454,6 +456,23 @@ export const COOKBOOK: Recipe[] = [
     proteinG: 28,
     carbsG: 143,
     fatG: 52,
+    moreNutrition: [
+      { label: "Saturated fat", value: "14g", indent: true },
+      { label: "Monounsaturated fat", value: "26g", indent: true },
+      { label: "Polyunsaturated fat", value: "8g", indent: true },
+      { label: "Fibre", value: "21g" },
+      { label: "Sugars (natural + honey)", value: "86g" },
+      { label: "Cholesterol", value: "36mg" },
+      { label: "Sodium", value: "315mg" },
+      { label: "Potassium", value: "2,330mg" },
+      { label: "Calcium", value: "480mg" },
+      { label: "Magnesium", value: "230mg" },
+      { label: "Iron", value: "3.3mg" },
+      { label: "Vitamin C", value: "36mg" },
+      { label: "Vitamin E", value: "6mg" },
+      { label: "Vitamin B6", value: "1.5mg" },
+      { label: "Folate", value: "220µg" },
+    ],
     ingredients: [
       "1 ripe avocado, seed removed",
       "2 ripe bananas, peeled (frozen for a thicker smoothie)",
