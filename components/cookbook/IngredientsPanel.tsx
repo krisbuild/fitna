@@ -28,7 +28,7 @@ function parseIngredient(raw: string): ParsedIngredient {
   let qty: string | null = null;
   let qtyNote: string | null = null;
   const q = text.match(
-    new RegExp(`^((?:\\d+(?:\\.\\d+)?|[½⅓⅔¼¾])(?:\\s*[–-]\\s*(?:\\d+|[½⅓⅔¼¾]))?(?:\\s*(?:${UNITS})\\b)?)\\s*(?:\\(([^)]*)\\))?\\s*`, "i")
+    new RegExp(`^((?:\\d+(?:\\.\\d+)?[½⅓⅔¼¾]?|[½⅓⅔¼¾])(?:\\s*[–-]\\s*(?:\\d+|[½⅓⅔¼¾]))?(?:\\s*(?:${UNITS})\\b)?)\\s*(?:\\(([^)]*)\\))?\\s*`, "i")
   );
   if (q) {
     qty = q[1].trim();

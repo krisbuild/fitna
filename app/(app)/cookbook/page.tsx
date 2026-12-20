@@ -14,17 +14,18 @@ import {
   recipeDiets,
   totalMinutes,
 } from "@/lib/recipes";
-import { BREAKFAST_STYLE, Chip, Eyebrow, MODE_STYLE, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
+import { BREAKFAST_STYLE, SMOOTHIE_STYLE, Chip, Eyebrow, MODE_STYLE, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
 
 const MODE_ORDER: Season[] = ["shred", "build", "glow"];
 
-type Shelf = Season | "breakfast";
+type Shelf = Season | "breakfast" | "smoothie";
 
 const SHELVES: { id: Shelf; label: string; blurb: string }[] = [
   { id: "shred", label: "Shred", blurb: "Lighter plates, protein high" },
   { id: "build", label: "Build", blurb: "Hearty plates for gaining" },
   { id: "glow", label: "Glow", blurb: "Balanced everyday cooking" },
   { id: "breakfast", label: "Breakfast", blurb: "Start the day right" },
+  { id: "smoothie", label: "Smoothies", blurb: "Smoothies for healthy weight gain" },
 ];
 
 const SHELF_STYLE: Record<Shelf, { color: string; ink: string }> = {
@@ -32,10 +33,12 @@ const SHELF_STYLE: Record<Shelf, { color: string; ink: string }> = {
   build: MODE_STYLE.build,
   glow: MODE_STYLE.glow,
   breakfast: BREAKFAST_STYLE,
+  smoothie: SMOOTHIE_STYLE,
 };
 
 function inShelf(r: Recipe, shelf: Shelf): boolean {
-  return shelf === "breakfast" ? r.tags.includes("breakfast") : r.seasons.includes(shelf);
+  if (shelf === "breakfast" || shelf === "smoothie") return r.tags.includes(shelf);
+  return r.seasons.includes(shelf);
 }
 
 function RecipeTile({ recipe }: { recipe: Recipe }) {

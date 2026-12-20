@@ -13,6 +13,7 @@ export const MODE_STYLE: Record<Season, { label: string; color: string; ink: str
 };
 
 export const BREAKFAST_STYLE = { label: "Breakfast", color: "#FF5FA2", ink: "#33041A" }; // zobo pink
+export const SMOOTHIE_STYLE = { label: "Smoothies", color: "#8B7CFF", ink: "#140B33" }; // lavender
 
 /** Accent colours cycled through for numbers and highlights. */
 export const ACCENTS = ["#FF6B3D", "#FFC531", "#3DDC97", "#FF5FA2", "#8B7CFF", "#2EC4D6"];

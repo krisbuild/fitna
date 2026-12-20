@@ -436,6 +436,43 @@ export const COOKBOOK: Recipe[] = [
       7: `${AS}/step-toss.jpg`,
     },
   },
+  {
+    id: "cb-avocado-banana-pb-smoothie",
+    slug: "avocado-banana-peanut-butter-smoothie",
+    title: "Avocado, Banana & Peanut Butter Smoothie",
+    description:
+      "A thick, creamy smoothie of avocado, banana and peanut butter. An easy, filling way to add healthy calories.",
+    history:
+      "Avocado is known as \"pear\" in many Nigerian homes, and it is cheap and plentiful in season. Groundnuts have been grown across Nigeria for centuries, and groundnut paste is a kitchen favourite. Blended with ripe banana and milk, they make a rich drink that is popular for gaining weight the healthy way.",
+    seasons: ["build"],
+    region: "Nationwide",
+    emoji: "🥑",
+    prepMinutes: 5,
+    cookMinutes: 0,
+    servings: 1,
+    caloriesPerServing: 1080,
+    proteinG: 28,
+    carbsG: 143,
+    fatG: 52,
+    ingredients: [
+      "1 ripe avocado, seed removed",
+      "2 ripe bananas, peeled (frozen for a thicker smoothie)",
+      "2 tbsp peanut butter (smooth or crunchy)",
+      "1½ cups (360ml) full-cream milk",
+      "3 tbsp rolled oats",
+      "2 tbsp honey",
+      "Optional: ½ tsp vanilla extract",
+      "Optional: a handful of ice",
+    ],
+    steps: [
+      "Prepare the fruit. Cut the avocado in half, remove the seed and scoop out the flesh with a spoon. Peel the bananas and break them into chunks.",
+      "Add the milk first. Pour the milk into the blender so the blades move freely.",
+      "Add everything else. Add the avocado, bananas, peanut butter, oats, honey, vanilla and ice.",
+      "Blend. Blend on high for 60–90 seconds until completely smooth and creamy. Add a splash more milk if it's too thick.",
+      "Serve. Pour into a tall glass and drink straight away, topped with a few banana slices and a drizzle of peanut butter if you like.",
+    ],
+    tags: ["smoothie", "no-cook", "weight-gain"],
+  },
 ];
 
 export function getCookbookRecipe(slug: string): Recipe | undefined {
