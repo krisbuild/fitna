@@ -233,6 +233,27 @@ export default function RecipeDetailPage() {
                 ))}
               </ul>
             )}
+            {recipe.ingredientBreakdown && recipe.ingredientBreakdown.length > 0 && (
+              <div className="mt-6">
+                <h4 className="text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B5A797]">
+                  What each ingredient adds
+                </h4>
+                <ul className="mt-2">
+                  <li className="flex border-b border-white/[0.08] py-1 text-[10px] uppercase tracking-[0.14em] text-[#9A8B7D]">
+                    <span className="flex-1">Ingredient</span>
+                    <span className="w-14 text-right">Kcal</span>
+                    <span className="w-16 text-right">Protein</span>
+                  </li>
+                  {recipe.ingredientBreakdown.map((b) => (
+                    <li key={b.item} className="flex border-b border-white/[0.05] py-1.5 text-[13px] text-[#E4D8C8]">
+                      <span className="flex-1 pr-2">{b.item}</span>
+                      <span className="w-14 text-right tabular-nums text-[#E9A27A]">{b.kcal}</span>
+                      <span className="w-16 text-right tabular-nums">{b.proteinG}g</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p className="mt-4 text-center text-[11px] text-[#B5A797]">
               Good for {recipe.seasons.map((s) => SEASONS[s].name).join(", ")}.
             </p>
