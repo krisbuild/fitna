@@ -8,6 +8,7 @@ const J = "/images/cookbook/jollof";
 const O = "/images/cookbook/ofada";
 const Y = "/images/cookbook/yam-egg";
 const JP = "/images/cookbook/jollof-pasta";
+const AS = "/images/cookbook/asun-spaghetti";
 
 export const COOKBOOK: Recipe[] = [
   {
@@ -360,6 +361,71 @@ export const COOKBOOK: Recipe[] = [
       9: `${JP}/step-base.jpg`,
       11: `${JP}/step-toss.jpg`,
     },
+  },
+  {
+    id: "cb-asun-spaghetti",
+    slug: "asun-spaghetti",
+    title: "Asun Spaghetti",
+    description:
+      "A nice Nigerian staple: spaghetti tossed in a fiery, coarse asun pepper mix with smoky grilled goat meat.",
+    history:
+      "Asun is a spicy Yoruba dish from south-west Nigeria: goat meat grilled or smoked over a fire, then tossed in a hot pepper mix with onions. It is a favourite at parties and owambes, often served as a peppery side. Asun spaghetti brings it into everyday home cooking by tossing the smoky, spicy goat meat with spaghetti, and it is a much-loved staple for lunch or dinner.",
+    seasons: ["build"],
+    region: "South West",
+    emoji: "🌶️",
+    image: `${AS}/hero.jpg`,
+    prepMinutes: 20,
+    cookMinutes: 70,
+    servings: 4,
+    caloriesPerServing: 990,
+    proteinG: 58,
+    carbsG: 102,
+    fatG: 37,
+    ingredients: [
+      "## Goat meat",
+      "800g goat meat with skin, cut into small bite-size pieces",
+      "1 onion, sliced",
+      "2 stock cubes",
+      "1 tsp curry powder",
+      "1 tsp dried thyme",
+      "1 tsp ground ginger",
+      "1 tsp garlic powder",
+      "½ tsp salt",
+      "## Asun pepper mix",
+      "8–10 scotch bonnets (ata rodo), red and yellow, to taste",
+      "3 red bell peppers (tatashe), deseeded",
+      "2 onions, roughly chopped",
+      "3 cloves garlic",
+      "## Pot",
+      "4 tbsp vegetable oil",
+      "1 large onion, sliced into rings",
+      "1 stock cube",
+      "Salt, to taste",
+      "## Pasta",
+      "500g spaghetti, plus salt for the pasta water",
+      "## To finish",
+      "Optional: 2 spring onions, sliced",
+    ],
+    steps: [
+      // Prepare
+      "Cook the goat meat. Wash the meat and put it in a pot with the sliced onion, stock cubes, curry, thyme, ginger, garlic powder and salt. Add a little water and cook for 30–40 minutes, until tender and the water has nearly dried. Keep any stock.",
+      "Grill the goat meat. Heat the oven grill to 220°C. Spread the meat on a foil-lined tray and grill for 15–20 minutes, turning once, until charred at the edges and smoky. A charcoal grill works too.",
+      "Make the pepper mix. Pulse the scotch bonnets, red bell peppers, onions and garlic in short bursts until rough and chunky, with flecks of pepper you can still see. Don’t blend it smooth: this coarse pepper mix is the heart of asun.",
+      "Boil the spaghetti. Cook it in salted water for 8–10 minutes, until just tender. Drain, toss with a few drops of oil, and set aside.",
+      // Cook
+      "Fry the onion. Heat the oil and fry the onion rings for 2 minutes, until soft.",
+      "Fry the pepper mix. Add the pepper mix and fry for 10–12 minutes, stirring often, until the water cooks off, it turns a deeper red and the oil rises.",
+      "Add the goat meat. Stir in the grilled meat with the stock cube, salt and a splash of the meat stock, and toss until every piece is coated in pepper. Cook for 5 minutes.",
+      "Add the boiled spaghetti. Toss until every strand is coated in the pepper mix and cook for 3–5 minutes.",
+      // Serve
+      "Serve topped with the spring onions, if using.",
+    ],
+    tags: ["pasta", "staple", "spicy", "high-protein"],
+    stepGroups: [
+      { title: "Prepare", start: 0 },
+      { title: "Cook", start: 4 },
+      { title: "Serve", start: 8 },
+    ],
   },
 ];
 
