@@ -431,6 +431,7 @@ export const COOKBOOK: Recipe[] = [
       0: `${AS}/step-boil.jpg`,
       1: `${AS}/step-fry.jpg`,
       2: `${AS}/step-mix.jpg`,
+      5: `${AS}/step-pepper.jpg`,
     },
   },
 ];
