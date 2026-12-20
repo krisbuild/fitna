@@ -405,6 +405,7 @@ export const COOKBOOK: Recipe[] = [
       "## Pasta",
       "500g spaghetti, plus salt for the pasta water",
       "## To finish",
+      "1 green bell pepper, sliced into thin strips",
       "Optional: 2 spring onions, sliced",
     ],
     steps: [
@@ -417,7 +418,7 @@ export const COOKBOOK: Recipe[] = [
       "Fry the onion. Heat the oil and fry the onion rings for 2 minutes, until soft.",
       "Fry the pepper mix. Add the pepper mix and fry for 10–12 minutes, stirring often, until the water cooks off, it turns a deeper red and the oil rises.",
       "Add the goat meat. Stir in the fried meat with the stock cube, salt and a splash of the meat stock, and toss until every piece is coated in pepper. Cook for 5 minutes.",
-      "Add the boiled spaghetti. Toss until every strand is coated in the pepper mix and cook for 3–5 minutes.",
+      "Add the boiled spaghetti. Toss until every strand is coated in the pepper mix and cook for 3–5 minutes. Toss in the green pepper strips for the last minute so they stay crisp and bright.",
       // Serve
       "Serve topped with the spring onions, if using.",
     ],
