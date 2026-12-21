@@ -47,15 +47,17 @@ function recipeHTML(r: Recipe, n: number) {
     .join('');
   const groups: Record<number, string> = {};
   (r.stepGroups || []).forEach((g) => (groups[g.start] = g.title));
+  // The cooking journey: every step in order, each with its photo beside it where there is one.
+  let side = 0;
   const steps = r.steps
-    .map((t, k) => `${groups[k] ? `<li class="grp">${esc(groups[k])}</li>` : ''}<li class="st"><span class="num">${k + 1}</span><p>${stepText(t)}</p></li>`)
+    .map((t, k) => {
+      const si = r.stepImages && r.stepImages[k];
+      const head = groups[k] ? `<div class="stage"><span>${esc(groups[k])}</span></div>` : '';
+      if (!si) return `${head}<div class="jstep text"><div class="num">${k + 1}</div><p>${stepText(t)}</p></div>`;
+      const flip = side++ % 2 === 1;
+      return `${head}<div class="jstep photo${flip ? ' flip' : ''}"><img src="${src(si)}"><div class="txt"><div class="num big">${k + 1}</div><p>${stepText(t)}</p></div></div>`;
+    })
     .join('');
-  const photos = Object.entries(r.stepImages || {}).sort((a, b) => +a[0] - +b[0]);
-  const gallery = photos.length
-    ? `<section class="gallery"><h3 class="kick">Step by step</h3><div class="grid${photos.length > 9 ? ' four' : ''}">${photos
-        .map(([k, p]) => `<figure><img src="${src(p)}"><figcaption><span>${+k + 1}</span>${esc(r.steps[+k].split('.')[0])}</figcaption></figure>`)
-        .join('')}</div></section>`
-    : '';
   const more = (r.moreNutrition || []).map((x) => `<tr class="${x.indent ? 'in' : ''}"><td>${esc(x.label)}</td><td>${esc(x.value)}</td></tr>`).join('');
   const brk = (r.ingredientBreakdown || []).map((b) => `<tr><td>${esc(b.item)}</td><td>${b.kcal}</td><td>${b.proteinG}g</td></tr>`).join('');
 
@@ -77,18 +79,15 @@ function recipeHTML(r: Recipe, n: number) {
   </section>
   <section class="body">
     ${r.history ? `<aside class="hist"><h3 class="kick">A little history</h3><p>${esc(r.history)}</p></aside>` : ''}
-    <div class="cols">
-      <div class="ing"><h3>Ingredients</h3><p class="serves">Serves ${r.servings}</p><ul>${ing}</ul></div>
-      <div class="method"><h3>Method</h3><ol>${steps}</ol>
-        <div class="nut">
-          <h3 class="kick">Nutrition per serving</h3>
-          <div class="macros"><div><b>${r.caloriesPerServing}</b>kcal</div><div><b>${r.proteinG}g</b>protein</div><div><b>${r.carbsG}g</b>carbs</div><div><b>${r.fatG}g</b>fat</div></div>
-          ${more ? `<table class="more">${more}</table>` : ''}
-          ${brk ? `<h4>What each ingredient adds</h4><table class="brk"><tr><th>Ingredient</th><th>Kcal</th><th>Protein</th></tr>${brk}</table>` : ''}
-        </div>
-      </div>
-    </div>
-    ${gallery}
+    <div class="ing"><div class="ing-head"><h3>Ingredients</h3><span class="serves">Serves ${r.servings}</span></div><ul>${ing}</ul></div>
+    <div class="macros-strip"><span class="lbl">Per serving</span><div><b>${r.caloriesPerServing}</b>kcal</div><div><b>${r.proteinG}g</b>protein</div><div><b>${r.carbsG}g</b>carbs</div><div><b>${r.fatG}g</b>fat</div></div>
+  </section>
+  <section class="journey">
+    <div class="kick">From start to finish</div>
+    <h2 class="jtitle">How to cook it</h2>
+    ${steps}
+    <div class="done">Enjoy your ${esc(r.title)}.</div>
+    ${more || brk ? `<div class="nut"><h3 class="kick">Full nutrition per serving</h3>${more ? `<table class="more">${more}</table>` : ''}${brk ? `<h4>What each ingredient adds</h4><table class="brk"><tr><th>Ingredient</th><th>Kcal</th><th>Protein</th></tr>${brk}</table>` : ''}</div>` : ''}
   </section>`;
 }
 
@@ -158,30 +157,36 @@ h1,h2,h3{font-family:Fraunces,serif;font-weight:600;margin:0}
 .body{break-before:page}
 .hist{border-left:3px solid var(--palm);background:var(--tint);padding:10pt 14pt;margin-bottom:16pt}
 .hist p{margin:0;font:italic 11.5pt/1.6 Fraunces,serif}
-.cols{display:grid;grid-template-columns:62mm 1fr;gap:9mm;align-items:start}
-.ing{background:var(--tint);border-radius:6pt;padding:11pt 12pt}
-.ing h3,.method h3{font-size:17pt}.serves{margin:0 0 6pt;color:var(--soft);font-size:8.5pt}
-.ing ul{list-style:none;margin:0;padding:0;font-size:9.4pt}
+.ing{background:var(--tint);border-radius:8pt;padding:13pt 15pt 10pt}
+.ing-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4pt}
+.ing h3{font-size:20pt}.serves{color:var(--soft);font-size:9pt}
+.ing ul{list-style:none;margin:0;padding:0;font-size:9.6pt;columns:2;column-gap:10mm}
 .ing li{padding:3.4pt 0;border-bottom:1px solid #E5D8C4;break-inside:avoid}.ing li i{color:var(--soft)}
-.ing li.h{border:0;padding:9pt 0 2pt;font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--pepper)}
-.method ol{list-style:none;margin:8pt 0 0;padding:0}
-.method li.grp{font:600 7.5pt Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--pepper);margin:12pt 0 2pt;border-bottom:1px solid var(--line);padding-bottom:3pt}
-.method li.st{display:flex;gap:9pt;margin:7pt 0;break-inside:avoid}
-.method .num{font:600 15pt/1 Fraunces;color:var(--pepper);min-width:14pt;padding-top:1pt}.method p{margin:0}
+.ing li.h{border:0;padding:9pt 0 2pt;font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--pepper);break-after:avoid}
+.macros-strip{display:flex;align-items:center;margin-top:12pt;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8pt 0}
+.macros-strip .lbl{font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--pepper);width:30mm}
+.macros-strip div{flex:1;text-align:center;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.macros-strip b{display:block;font:600 16pt Fraunces;letter-spacing:0;text-transform:none;color:var(--ink)}
+
+.journey{break-before:page}
+.jtitle{font-size:26pt;margin:2pt 0 10pt}
+.stage{margin:16pt 0 8pt;border-bottom:2px solid var(--ink);padding-bottom:3pt;break-after:avoid}
+.stage span{font:600 15pt Fraunces}
+.jstep{break-inside:avoid}
+.jstep.text{display:flex;gap:10pt;margin:8pt 0 8pt 2pt}
+.jstep .num{font:600 16pt/1 Fraunces;color:var(--pepper);min-width:18pt;padding-top:1pt}
+.jstep p{margin:0}
+.jstep.photo{display:grid;grid-template-columns:78mm 1fr;gap:8mm;align-items:center;margin:12pt 0;padding:8pt;background:#fff;border:1px solid var(--line);border-radius:8pt}
+.jstep.photo.flip{grid-template-columns:1fr 78mm}.jstep.photo.flip img{order:2}
+.jstep.photo img{width:78mm;height:97.5mm;object-fit:cover;border-radius:5pt;display:block}
+.jstep.photo .txt{padding:0 4pt}.jstep .num.big{font-size:38pt;margin-bottom:6pt}
+.jstep.photo p{font-size:11.2pt;line-height:1.6}
+.done{margin:18pt 0 0;text-align:center;font:italic 13pt Fraunces;color:var(--soft)}
 .nut{margin-top:16pt;border:1px solid var(--line);border-radius:6pt;padding:11pt 12pt;break-inside:avoid}
-.macros{display:flex}.macros div{flex:1;text-align:center;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.macros b{display:block;font:600 15pt Fraunces;letter-spacing:0;text-transform:none;color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:8.6pt;margin-top:8pt}td,th{padding:2.4pt 0;border-bottom:1px solid #EFE5D6;text-align:right}
 td:first-child,th:first-child{text-align:left}tr.in td:first-child{padding-left:9pt;color:var(--soft)}
 th{font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .nut h4{font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:12pt 0 0}
-
-.gallery{break-before:page}
-.gallery .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm 5mm}
-.gallery .grid.four{grid-template-columns:repeat(4,1fr);gap:5mm 4mm}
-.gallery figure{margin:0;break-inside:avoid}.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4pt;display:block}
-.gallery figcaption{font-size:8.6pt;margin-top:4pt;color:var(--soft)}
-.gallery figcaption span{font:600 11pt Fraunces;color:var(--pepper);margin-right:5pt}
 
 .back{background:#1A120D;color:#E9DCCB;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .back h2{font-size:34pt;color:#fff}.back p{color:#B8A691;font-size:10pt;margin:6pt}
