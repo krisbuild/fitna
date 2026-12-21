@@ -15,6 +15,14 @@ export const COOKBOOK: Recipe[] = [
   {
     id: "cb-jollof-rice",
     slug: "smoky-party-jollof-rice-grilled-chicken",
+    spices: [
+      { key: "curry", amount: "2 tsp" },
+      { key: "thyme", amount: "2 tsp" },
+      { key: "bay-leaves", amount: "3 leaves" },
+      { key: "stock-cubes", amount: "2 cubes" },
+      { key: "smoked-paprika", amount: "1 tsp" },
+      { key: "garlic-powder", amount: "1 tsp" },
+    ],
     title: "Smoky Party Jollof Rice with Grilled Chicken",
     description:
       "Classic Nigerian party jollof: a deep, smoky tomato and pepper base, long grains that cook up separate and glossy, carrots and peppers steamed on top, and oven-grilled chicken thighs on the side.",
@@ -113,6 +121,12 @@ export const COOKBOOK: Recipe[] = [
   {
     id: "cb-ofada-sauce",
     slug: "ofada-rice-ofada-sauce-assorted-meat",
+    spices: [
+      { key: "iru", amount: "2 tbsp" },
+      { key: "ground-crayfish", amount: "2 tbsp" },
+      { key: "ehuru", amount: "4–5 seeds" },
+      { key: "stock-cubes", amount: "2 cubes" },
+    ],
     title: "Ofada Rice & Ayamase Sauce with Assorted Meat",
     description:
       "Nutty native ofada rice with fiery Ayamase sauce: coarse green peppers and ata rodo with a touch of red, fried in traditionally bleached palm oil with onion and iru, loaded with beef, shaki, cow foot, smoked catfish and boiled eggs.",
@@ -203,6 +217,9 @@ export const COOKBOOK: Recipe[] = [
   {
     id: "cb-yam-egg-sauce",
     slug: "boiled-yam-egg-sauce",
+    spices: [
+      { key: "stock-cubes", amount: "1 cube" },
+    ],
     title: "Boiled Yam & Egg Sauce",
     description:
       "A nice Nigerian staple: soft boiled yam with a colourful egg sauce of tomatoes and bell peppers.",
@@ -270,6 +287,15 @@ export const COOKBOOK: Recipe[] = [
   {
     id: "cb-jollof-pasta",
     slug: "jollof-pasta-chicken",
+    spices: [
+      { key: "curry", amount: "2 tsp" },
+      { key: "thyme", amount: "2 tsp" },
+      { key: "bay-leaves", amount: "2 leaves" },
+      { key: "stock-cubes", amount: "3 cubes" },
+      { key: "smoked-paprika", amount: "1 tsp" },
+      { key: "garlic-powder", amount: "1 tsp" },
+      { key: "ground-ginger", amount: "1 tsp" },
+    ],
     title: "Jollof Pasta with Chicken & Plantain",
     description:
       "A nice Nigerian staple: spaghetti cooked in a rich tomato and pepper base with chicken and colourful bell peppers, served with fried plantain.",
@@ -366,6 +392,13 @@ export const COOKBOOK: Recipe[] = [
   {
     id: "cb-asun-spaghetti",
     slug: "asun-spaghetti",
+    spices: [
+      { key: "curry", amount: "1 tsp" },
+      { key: "thyme", amount: "1 tsp" },
+      { key: "stock-cubes", amount: "3 cubes" },
+      { key: "garlic-powder", amount: "1 tsp" },
+      { key: "ground-ginger", amount: "1 tsp" },
+    ],
     title: "Asun Spaghetti",
     description:
       "A nice Nigerian staple: spaghetti tossed in a fiery, coarse asun pepper mix with crispy fried goat meat.",

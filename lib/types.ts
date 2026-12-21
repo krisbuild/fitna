@@ -189,6 +189,19 @@ export interface WeightLogEntry {
   loggedAt: string;
 }
 
+export type SpiceKey =
+  | "curry"
+  | "thyme"
+  | "bay-leaves"
+  | "stock-cubes"
+  | "smoked-paprika"
+  | "garlic-powder"
+  | "ground-ginger"
+  | "iru"
+  | "ehuru"
+  | "ground-crayfish"
+  | "nutmeg";
+
 export interface Recipe {
   id: string;
   slug: string;
@@ -212,6 +225,8 @@ export interface Recipe {
   tags: string[];
   /** Extra nutrition facts per serving, shown as a compact list under the macros. */
   moreNutrition?: { label: string; value: string; indent?: boolean }[];
+  /** The spice rack: each spice the recipe uses, with the total amount. */
+  spices?: { key: SpiceKey; amount: string }[];
   /** What each ingredient adds, shown as a small table with the nutrition. */
   ingredientBreakdown?: { item: string; kcal: number; proteinG: number }[];
   /** Photo for a step, keyed by the step's index in `steps`. */

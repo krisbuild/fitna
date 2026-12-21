@@ -11,6 +11,7 @@ import { todayDateString } from "@/lib/nutrition";
 import { recipeDiets, totalMinutes } from "@/lib/recipes";
 import { COOKBOOK, getCookbookRecipe } from "@/data/cookbook";
 import { IngredientsPanel } from "@/components/cookbook/IngredientsPanel";
+import { SpiceRack } from "@/components/cookbook/SpiceRack";
 import { ACCENTS, Eyebrow, MODE_STYLE, ModeChip, Paper, RecipePhoto, SectionRule } from "@/components/cookbook/ui";
 
 function Stat({ label, value, color }: { label: string; value: string; color?: string }) {
@@ -157,6 +158,8 @@ export default function RecipeDetailPage() {
             <Stat label="Total" value={`${totalMinutes(recipe)}m`} color={ACCENTS[2]} />
             <Stat label="Serves" value={String(recipe.servings)} color={ACCENTS[3]} />
           </div>
+
+          {recipe.spices && <SpiceRack spices={recipe.spices} />}
 
           <IngredientsPanel ingredients={recipe.ingredients} servings={recipe.servings} />
 

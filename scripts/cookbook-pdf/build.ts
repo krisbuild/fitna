@@ -16,6 +16,7 @@ import os from "os";
 import path from "path";
 import { execFileSync } from "child_process";
 import { COOKBOOK } from "../../data/cookbook";
+import { SPICES } from "../../data/cookbook-spices";
 import type { Recipe } from "../../lib/types";
 
 const { chromium } = require("playwright");
@@ -40,6 +41,14 @@ const CHAPTERS = [
   { title: 'Mains', kicker: 'Chapter one', blurb: 'Hearty Nigerian plates for lunch and dinner.', color: '#C2401A', match: (r: Recipe) => !r.tags.includes('smoothie') },
   { title: 'Smoothies for Weight Gain', kicker: 'Chapter two', blurb: 'Thick, filling smoothies to add healthy calories.', color: '#6B4FB8', match: (r: Recipe) => r.tags.includes('smoothie') },
 ];
+
+// The spice rack: a photo of each spice the recipe uses, with its amount.
+const rackHTML = (r: Recipe) =>
+  r.spices && r.spices.length
+    ? `<div class="rack"><h3 class="rack-t">Spice rack</h3><div class="tiles">${r.spices
+        .map(({ key, amount }) => `<div class="tile"><div class="ph"><img src="${src(SPICES[key].image)}"></div><div class="nm">${esc(SPICES[key].name)}</div><div class="am">${esc(amount)}</div></div>`)
+        .join('')}</div></div>`
+    : '';
 
 function recipeHTML(r: Recipe, n: number) {
   const ing = r.ingredients
@@ -78,6 +87,7 @@ function recipeHTML(r: Recipe, n: number) {
     <span class="marker">ZURI-RECIPE-${n}</span>
   </section>
   <section class="body">
+    ${rackHTML(r)}
     ${r.history ? `<aside class="hist"><h3 class="kick">A little history</h3><p>${esc(r.history)}</p></aside>` : ''}
     <div class="ing"><div class="ing-head"><h3>Ingredients</h3><span class="serves">Serves ${r.servings}</span></div><ul>${ing}</ul></div>
     <div class="macros-strip"><span class="lbl">Per serving</span><div><b>${r.caloriesPerServing}</b>kcal</div><div><b>${r.proteinG}g</b>protein</div><div><b>${r.carbsG}g</b>carbs</div><div><b>${r.fatG}g</b>fat</div></div>
@@ -155,6 +165,14 @@ h1,h2,h3{font-family:Fraunces,serif;font-weight:600;margin:0}
 .facts span{display:block;font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:2pt}
 
 .body{break-before:page}
+.rack{margin-bottom:14pt}
+.rack-t{font-size:20pt;margin:0 0 9pt}
+.tiles{display:flex;gap:4mm}
+.tile{width:21mm;text-align:center}
+.tile .ph{width:21mm;height:21mm;border-radius:6pt;border:1px solid var(--line);overflow:hidden;position:relative}
+.tile .ph img{position:absolute;width:160%;height:160%;left:-30%;top:-30%;display:block}
+.tile .nm{font-size:8pt;line-height:1.2;margin-top:4pt}
+.tile .am{font:600 8.5pt Inter;color:var(--pepper);margin-top:1pt}
 .hist{border-left:3px solid var(--palm);background:var(--tint);padding:10pt 14pt;margin-bottom:16pt}
 .hist p{margin:0;font:italic 11.5pt/1.6 Fraunces,serif}
 .ing{background:var(--tint);border-radius:8pt;padding:13pt 15pt 10pt}
